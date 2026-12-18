@@ -1,0 +1,12 @@
+/* หน้า test ใน browser (tests/browser/) — แยกจาก styles/ ของแอป */
+body { margin: 0; font: 15px/1.6 system-ui, "Noto Sans Thai", "Leelawadee UI", sans-serif; color: #222; background: #fafafa; }
+main { max-width: 860px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 1.3rem; margin: 0 0 8px; }
+#summary { font-weight: 700; padding: 10px 14px; border-radius: 8px; background: #eee; }
+body[data-status="pass"] #summary { background: #dcf5e3; color: #11592b; }
+body[data-status="fail"] #summary { background: #fde2e1; color: #8a1712; }
+#results { padding-left: 1.6em; }
+#results li { margin: 4px 0; overflow-wrap: anywhere; }
+#results li[data-ok="true"]::marker { color: #11592b; }
+#results li[data-ok="false"] { color: #8a1712; }
+.detail { display: block; font: 12px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; color: #555; }

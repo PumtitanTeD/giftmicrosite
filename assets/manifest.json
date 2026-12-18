@@ -1,0 +1,1706 @@
+{
+  "set": "giftmicrosite-assets-v1",
+  "note": "นำเข้าจาก batch 1–5 (manifest ของ batch 5) — ไม่รวม pattern, decoration, preview",
+  "files": [
+    {
+      "path": "assets/envelopes/acr-clear-back.webp",
+      "source": "envelopes/acr-clear-back.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        148,
+        378,
+        1253,
+        943
+      ],
+      "bytes": 6700,
+      "sha256": "bcbb77b3ba92e4f5b4fbfebf843bca9a105b009aa5e8189d2c35e7133586d20c"
+    },
+    {
+      "path": "assets/envelopes/acr-clear-flap-closed.webp",
+      "source": "envelopes/acr-clear-flap-closed.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        152,
+        378,
+        1248,
+        756
+      ],
+      "bytes": 16654,
+      "sha256": "2930e26f38f1734dcbdbcfc5539f932b728d3309ccc09856fd9c29e7d01dc69e"
+    },
+    {
+      "path": "assets/envelopes/acr-clear-flap-open.webp",
+      "source": "envelopes/acr-clear-flap-open.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        152,
+        44,
+        1248,
+        383
+      ],
+      "bytes": 14582,
+      "sha256": "0491b1cd83705fc965073462ae509efadae26258e4abc8446dfa78a5c7c6aca1"
+    },
+    {
+      "path": "assets/envelopes/acr-clear-front.webp",
+      "source": "envelopes/acr-clear-front.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        150,
+        384,
+        1251,
+        941
+      ],
+      "bytes": 15102,
+      "sha256": "507aa181f0c0c692c9db7109979f5a558e40e99b03035d5e6332db37b9d32c3f"
+    },
+    {
+      "path": "assets/envelopes/acr-clear-plate.webp",
+      "source": "envelopes/acr-clear-plate.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1000,
+        1400
+      ],
+      "bbox": [
+        59,
+        59,
+        942,
+        1341
+      ],
+      "bytes": 9068,
+      "sha256": "1d9bf662aa1f4a64260e9a1e2157116ed67b2a2ef053b484a4f7db2556ed2f16"
+    },
+    {
+      "path": "assets/envelopes/acr-frost-back.webp",
+      "source": "envelopes/acr-frost-back.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        148,
+        378,
+        1253,
+        943
+      ],
+      "bytes": 11658,
+      "sha256": "7bd250aca12f3c062a3a1e576ff9f4aa6f03abb401754b61c5dbfd761e9c4fbf"
+    },
+    {
+      "path": "assets/envelopes/acr-frost-flap-closed.webp",
+      "source": "envelopes/acr-frost-flap-closed.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        152,
+        378,
+        1248,
+        756
+      ],
+      "bytes": 16330,
+      "sha256": "0e9706d67277c70983cffce497b6126b7b52b1090b8576d6b8bbbae1b49d2f2f"
+    },
+    {
+      "path": "assets/envelopes/acr-frost-flap-open.webp",
+      "source": "envelopes/acr-frost-flap-open.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        152,
+        44,
+        1248,
+        383
+      ],
+      "bytes": 15830,
+      "sha256": "a577863da7777d7663ba07436524f82d393b62e73520f3276f311000bf84935a"
+    },
+    {
+      "path": "assets/envelopes/acr-frost-front.webp",
+      "source": "envelopes/acr-frost-front.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        149,
+        384,
+        1251,
+        941
+      ],
+      "bytes": 18110,
+      "sha256": "7d35a34c1ad6dcee08cf57bd5dbbc39e83ba0b6a55a72191aa4da949f540eff2"
+    },
+    {
+      "path": "assets/envelopes/acr-frost-plate.webp",
+      "source": "envelopes/acr-frost-plate.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1000,
+        1400
+      ],
+      "bbox": [
+        59,
+        59,
+        942,
+        1341
+      ],
+      "bytes": 9068,
+      "sha256": "1d9bf662aa1f4a64260e9a1e2157116ed67b2a2ef053b484a4f7db2556ed2f16"
+    },
+    {
+      "path": "assets/envelopes/acr-rose-gold-back.webp",
+      "source": "envelopes/acr-rose-gold-back.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        148,
+        378,
+        1253,
+        943
+      ],
+      "bytes": 6700,
+      "sha256": "bcbb77b3ba92e4f5b4fbfebf843bca9a105b009aa5e8189d2c35e7133586d20c"
+    },
+    {
+      "path": "assets/envelopes/acr-rose-gold-flap-closed.webp",
+      "source": "envelopes/acr-rose-gold-flap-closed.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        152,
+        378,
+        1248,
+        756
+      ],
+      "bytes": 22172,
+      "sha256": "081f01c355a670e549c7f5a6b3d8e64caf4961318e8e1c07592578bb08a5ba65"
+    },
+    {
+      "path": "assets/envelopes/acr-rose-gold-flap-open.webp",
+      "source": "envelopes/acr-rose-gold-flap-open.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        152,
+        44,
+        1248,
+        383
+      ],
+      "bytes": 14582,
+      "sha256": "0491b1cd83705fc965073462ae509efadae26258e4abc8446dfa78a5c7c6aca1"
+    },
+    {
+      "path": "assets/envelopes/acr-rose-gold-front.webp",
+      "source": "envelopes/acr-rose-gold-front.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        150,
+        384,
+        1251,
+        941
+      ],
+      "bytes": 20934,
+      "sha256": "e420d0b650dfaa2b09e3868d773f7be97ee89f15f57b6fd8e0c1389e819a2a9a"
+    },
+    {
+      "path": "assets/envelopes/acr-rose-gold-plate.webp",
+      "source": "envelopes/acr-rose-gold-plate.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1000,
+        1400
+      ],
+      "bbox": [
+        59,
+        59,
+        942,
+        1341
+      ],
+      "bytes": 9068,
+      "sha256": "1d9bf662aa1f4a64260e9a1e2157116ed67b2a2ef053b484a4f7db2556ed2f16"
+    },
+    {
+      "path": "assets/envelopes/env-cream-back.webp",
+      "source": "envelopes/env-cream-back.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        147,
+        377,
+        1253,
+        943
+      ],
+      "bytes": 4960,
+      "sha256": "9cf1c8c93985c05f2bd19068230434d8bcceeb3c777e4a19e01ccaa1c6afb35a"
+    },
+    {
+      "path": "assets/envelopes/env-cream-flap-closed.webp",
+      "source": "envelopes/env-cream-flap-closed.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        152,
+        377,
+        1249,
+        756
+      ],
+      "bytes": 23460,
+      "sha256": "97700ee022d92baff526ad1db8ba0681c0404229cae1f081c7b2d4817f763cc0"
+    },
+    {
+      "path": "assets/envelopes/env-cream-flap-open.webp",
+      "source": "envelopes/env-cream-flap-open.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        152,
+        44,
+        1249,
+        383
+      ],
+      "bytes": 13392,
+      "sha256": "680766ec50bece1115fef1e075357355f4357162410baeef61f7dc01e8e338ef"
+    },
+    {
+      "path": "assets/envelopes/env-cream-front.webp",
+      "source": "envelopes/env-cream-front.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        149,
+        384,
+        1251,
+        941
+      ],
+      "bytes": 33322,
+      "sha256": "44d67c12b2a9b23eaf950fad47256de7c438c8d8d4a860d36a5060ed4eda1e66"
+    },
+    {
+      "path": "assets/envelopes/env-cream-letter.webp",
+      "source": "envelopes/env-cream-letter.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1000,
+        1400
+      ],
+      "bbox": [
+        57,
+        57,
+        943,
+        1343
+      ],
+      "bytes": 10410,
+      "sha256": "4a7cd78e34843846c513608eff3cb713458bfff5aa6174c3fb3ba72069a6c963"
+    },
+    {
+      "path": "assets/envelopes/env-floral-back.webp",
+      "source": "envelopes/env-floral-back.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        147,
+        377,
+        1253,
+        943
+      ],
+      "bytes": 5070,
+      "sha256": "f709170a1b726472d54c53b9bcde36f85997d175b70859e109a928a547e56000"
+    },
+    {
+      "path": "assets/envelopes/env-floral-flap-closed.webp",
+      "source": "envelopes/env-floral-flap-closed.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        152,
+        377,
+        1249,
+        756
+      ],
+      "bytes": 26108,
+      "sha256": "27827a705a0a4944ae9930d64192ebf892b230ea34831a669ae4e9d5fd0eaffe"
+    },
+    {
+      "path": "assets/envelopes/env-floral-flap-open.webp",
+      "source": "envelopes/env-floral-flap-open.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        152,
+        44,
+        1249,
+        383
+      ],
+      "bytes": 13724,
+      "sha256": "3d2bb7e0db7f8647fbfae235756efac2c67cc89bdd365890284c0107424efc0f"
+    },
+    {
+      "path": "assets/envelopes/env-floral-front.webp",
+      "source": "envelopes/env-floral-front.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        149,
+        384,
+        1251,
+        941
+      ],
+      "bytes": 40352,
+      "sha256": "be8d569b07b44e6c55d2e44d2fe7f6ccbb46f069910dbb5b6ac457aa8e6b62e9"
+    },
+    {
+      "path": "assets/envelopes/env-floral-letter.webp",
+      "source": "envelopes/env-floral-letter.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1000,
+        1400
+      ],
+      "bbox": [
+        57,
+        57,
+        943,
+        1343
+      ],
+      "bytes": 19366,
+      "sha256": "691a395b7de02d7b99a2f5b81700de9781f04aa3db9322b104aa89005fd57a09"
+    },
+    {
+      "path": "assets/envelopes/env-kraft-back.webp",
+      "source": "envelopes/env-kraft-back.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        147,
+        377,
+        1253,
+        943
+      ],
+      "bytes": 5082,
+      "sha256": "77357fe54ac0ae822dac8c5e033070566adc37ac4c523904c7d5c5f058f79813"
+    },
+    {
+      "path": "assets/envelopes/env-kraft-flap-closed.webp",
+      "source": "envelopes/env-kraft-flap-closed.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        152,
+        377,
+        1249,
+        756
+      ],
+      "bytes": 47078,
+      "sha256": "fe04d65144afe1331ddb0ed11c17dbe6e7101b997bd5c628f52901b2593d1253"
+    },
+    {
+      "path": "assets/envelopes/env-kraft-flap-open.webp",
+      "source": "envelopes/env-kraft-flap-open.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        152,
+        44,
+        1249,
+        383
+      ],
+      "bytes": 12594,
+      "sha256": "b6cc837449b8dbe6e99c5270123c7a030b21ba7da7c48b114fb25bd589fd0e6f"
+    },
+    {
+      "path": "assets/envelopes/env-kraft-front.webp",
+      "source": "envelopes/env-kraft-front.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        149,
+        384,
+        1251,
+        941
+      ],
+      "bytes": 92880,
+      "sha256": "819a3c8048dc6fb4609d6aa5b4d527ada595f79015797cf4fcb7df4d26c7be65"
+    },
+    {
+      "path": "assets/envelopes/env-kraft-letter.webp",
+      "source": "envelopes/env-kraft-letter.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1000,
+        1400
+      ],
+      "bbox": [
+        57,
+        57,
+        943,
+        1343
+      ],
+      "bytes": 32962,
+      "sha256": "959f6bd953995525368ac3ec7ee578f3a3ba6e2f52ce82d51e4aed933a66a1aa"
+    },
+    {
+      "path": "assets/envelopes/env-navy-gold-back.webp",
+      "source": "envelopes/env-navy-gold-back.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        147,
+        377,
+        1253,
+        943
+      ],
+      "bytes": 4792,
+      "sha256": "69349fb5509b956a5ad2ed98ecc7da18ecba0e87291196ac3211bb1f72911505"
+    },
+    {
+      "path": "assets/envelopes/env-navy-gold-flap-closed.webp",
+      "source": "envelopes/env-navy-gold-flap-closed.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        152,
+        377,
+        1249,
+        756
+      ],
+      "bytes": 22508,
+      "sha256": "eac86f0fdac370159486b9d87c6a279d7a9f9b02be7f6cd6941882d82bbcdd13"
+    },
+    {
+      "path": "assets/envelopes/env-navy-gold-flap-open.webp",
+      "source": "envelopes/env-navy-gold-flap-open.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        152,
+        44,
+        1249,
+        383
+      ],
+      "bytes": 11308,
+      "sha256": "ebbf3f781ab8af536eb2630def6a38da5fcd4703112a0b555bdc1d06eedcf4aa"
+    },
+    {
+      "path": "assets/envelopes/env-navy-gold-front.webp",
+      "source": "envelopes/env-navy-gold-front.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        149,
+        384,
+        1251,
+        941
+      ],
+      "bytes": 28012,
+      "sha256": "c9ed5d7bab9d174ab0e0c4cc94cbfec6f90e39ff50924a6c85472f778f64a888"
+    },
+    {
+      "path": "assets/envelopes/env-navy-gold-letter.webp",
+      "source": "envelopes/env-navy-gold-letter.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1000,
+        1400
+      ],
+      "bbox": [
+        57,
+        57,
+        943,
+        1343
+      ],
+      "bytes": 9654,
+      "sha256": "1e184638814de2e13e47153f784a9c4bc85982b286fe85411e4bbfd075f2b2d5"
+    },
+    {
+      "path": "assets/envelopes/env-pink-heart-back.webp",
+      "source": "envelopes/env-pink-heart-back.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        147,
+        377,
+        1253,
+        943
+      ],
+      "bytes": 5070,
+      "sha256": "d18a371e9281e129251f7d147c913256de9e986b8cfb9c275a43261b50cf9f69"
+    },
+    {
+      "path": "assets/envelopes/env-pink-heart-flap-closed.webp",
+      "source": "envelopes/env-pink-heart-flap-closed.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        152,
+        377,
+        1249,
+        756
+      ],
+      "bytes": 19784,
+      "sha256": "3c6564a70880d58af3762eb9434323c870dbf4a6625d544a7f0cabfca5d44351"
+    },
+    {
+      "path": "assets/envelopes/env-pink-heart-flap-open.webp",
+      "source": "envelopes/env-pink-heart-flap-open.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        152,
+        44,
+        1249,
+        383
+      ],
+      "bytes": 13208,
+      "sha256": "6a15f92961957a582cee64ea5f3c1623d403af4feb560a49caa0bebdfe3bda8d"
+    },
+    {
+      "path": "assets/envelopes/env-pink-heart-front.webp",
+      "source": "envelopes/env-pink-heart-front.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        149,
+        384,
+        1251,
+        941
+      ],
+      "bytes": 25954,
+      "sha256": "4ecdcb06c25db49f061a081cae936539e5b6ef72e5d488f902e4a9b99ef87719"
+    },
+    {
+      "path": "assets/envelopes/env-pink-heart-letter.webp",
+      "source": "envelopes/env-pink-heart-letter.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1000,
+        1400
+      ],
+      "bbox": [
+        57,
+        57,
+        943,
+        1343
+      ],
+      "bytes": 9602,
+      "sha256": "05810043ad21c0576cf85b83ab8c9f461e54c20c06c55526eae5876a99b02c53"
+    },
+    {
+      "path": "assets/envelopes/env-vintage-back.webp",
+      "source": "envelopes/env-vintage-back.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        147,
+        377,
+        1253,
+        943
+      ],
+      "bytes": 4976,
+      "sha256": "969606b5a6533aeefb92f6ae982d9a1f0c2230993228d5e0d2ce0fa667411dc5"
+    },
+    {
+      "path": "assets/envelopes/env-vintage-flap-closed.webp",
+      "source": "envelopes/env-vintage-flap-closed.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        152,
+        377,
+        1249,
+        756
+      ],
+      "bytes": 24904,
+      "sha256": "976df76cc0973850ac48bff203bea495e95fd07286ef687d953eb263d370aa0a"
+    },
+    {
+      "path": "assets/envelopes/env-vintage-flap-open.webp",
+      "source": "envelopes/env-vintage-flap-open.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        152,
+        44,
+        1249,
+        383
+      ],
+      "bytes": 13522,
+      "sha256": "369f19afd1f2cbfc32b1cc1b3f2c6ab2f6e241df6762fa1702a57cc0ac5f2b7b"
+    },
+    {
+      "path": "assets/envelopes/env-vintage-front.webp",
+      "source": "envelopes/env-vintage-front.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        149,
+        384,
+        1251,
+        941
+      ],
+      "bytes": 45074,
+      "sha256": "1bf976daa65769a3e444be17e697baa3413fc77df284d9d55b9a207b7ceca626"
+    },
+    {
+      "path": "assets/envelopes/env-vintage-letter.webp",
+      "source": "envelopes/env-vintage-letter.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1000,
+        1400
+      ],
+      "bbox": [
+        57,
+        57,
+        943,
+        1343
+      ],
+      "bytes": 12414,
+      "sha256": "e958d76699eb7424091df0184bfc0ac056a5bad1829e2a9f7f128cddf17bccdb"
+    },
+    {
+      "path": "assets/envelopes/env-watercolor-back.webp",
+      "source": "envelopes/env-watercolor-back.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        147,
+        377,
+        1253,
+        943
+      ],
+      "bytes": 5206,
+      "sha256": "0f73967cc756d20eae2599813c085f2d4fe2066f3bfc8f5498a367410cac9dcd"
+    },
+    {
+      "path": "assets/envelopes/env-watercolor-flap-closed.webp",
+      "source": "envelopes/env-watercolor-flap-closed.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        152,
+        377,
+        1249,
+        756
+      ],
+      "bytes": 23448,
+      "sha256": "8371e80a68a9681514af14f8319220664c90050e37acab21ff28f745ddd3f5ec"
+    },
+    {
+      "path": "assets/envelopes/env-watercolor-flap-open.webp",
+      "source": "envelopes/env-watercolor-flap-open.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        152,
+        44,
+        1249,
+        383
+      ],
+      "bytes": 13288,
+      "sha256": "8adee3f37b499493f59044f9183b94b1ba6593f17e0a029205a1e340bf2c10e2"
+    },
+    {
+      "path": "assets/envelopes/env-watercolor-front.webp",
+      "source": "envelopes/env-watercolor-front.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        149,
+        384,
+        1251,
+        941
+      ],
+      "bytes": 36838,
+      "sha256": "e72fef6f742dd680d2d1e4a826225391ab960895599ec29de10a6b1c1b6a7cd7"
+    },
+    {
+      "path": "assets/envelopes/env-watercolor-letter.webp",
+      "source": "envelopes/env-watercolor-letter.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1000,
+        1400
+      ],
+      "bbox": [
+        57,
+        57,
+        943,
+        1343
+      ],
+      "bytes": 14816,
+      "sha256": "757d9e7899f2b4993cb2caa501105f6cc131c0f4e6aecef1786d9d24723f5b8a"
+    },
+    {
+      "path": "assets/products/carnation.webp",
+      "source": "bouquets/carnation.webp",
+      "kind": "bouquet",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        107,
+        35,
+        1012,
+        1361
+      ],
+      "bytes": 158206,
+      "sha256": "3b8534f6933f68281c6f0d38e50d5642bdeb1c8313af726f52ef76aa14e09a9e"
+    },
+    {
+      "path": "assets/products/daisy.webp",
+      "source": "bouquets/daisy.webp",
+      "kind": "bouquet",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        115,
+        33,
+        1004,
+        1357
+      ],
+      "bytes": 179032,
+      "sha256": "ab31eaa5cc94f8e9a6e9d3f363ea3271b4ebf0a5508e81406b69261ae58186ed"
+    },
+    {
+      "path": "assets/products/hydrangea-blue.webp",
+      "source": "bouquets/hydrangea-blue.webp",
+      "kind": "bouquet",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        116,
+        34,
+        1010,
+        1367
+      ],
+      "bytes": 169176,
+      "sha256": "e445c88d987929363b0487d17be79555c87866f0ee3b8e9a02b5e25e92e5aad1"
+    },
+    {
+      "path": "assets/products/jasmine.webp",
+      "source": "bouquets/jasmine.webp",
+      "kind": "bouquet",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        129,
+        59,
+        999,
+        1340
+      ],
+      "bytes": 171762,
+      "sha256": "3f1583eff8a535eea9cecf7f7d2ffd4a43ef0057656697498b3927b98121a37d"
+    },
+    {
+      "path": "assets/products/lavender.webp",
+      "source": "bouquets/lavender.webp",
+      "kind": "bouquet",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        119,
+        42,
+        1003,
+        1350
+      ],
+      "bytes": 167382,
+      "sha256": "6df678da536706b48834ff5950b3c52846a929b26927ee1520c5208622b3c4eb"
+    },
+    {
+      "path": "assets/products/lily-white.webp",
+      "source": "bouquets/lily-white.webp",
+      "kind": "bouquet",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        118,
+        34,
+        1006,
+        1363
+      ],
+      "bytes": 177456,
+      "sha256": "b3847104c0fb29b0b3690608a2d07528a60a961a42c88bd5005f3ad73fc6084a"
+    },
+    {
+      "path": "assets/products/orchid-purple.webp",
+      "source": "bouquets/orchid-purple.webp",
+      "kind": "bouquet",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        108,
+        34,
+        1015,
+        1366
+      ],
+      "bytes": 177486,
+      "sha256": "80d87cb87ad4e6b0ebc284c9bcfaa1cbb7fe49366ac90ca7ddafa9d75e1d8a06"
+    },
+    {
+      "path": "assets/products/peony-pink.webp",
+      "source": "bouquets/peony-pink.webp",
+      "kind": "bouquet",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        111,
+        47,
+        1008,
+        1361
+      ],
+      "bytes": 174854,
+      "sha256": "4a3f00e757ce0ddf42d9d1a9697081f4a31894b8edbfde512947afcc8042a27e"
+    },
+    {
+      "path": "assets/products/rose-pink.webp",
+      "source": "bouquets/rose-pink.webp",
+      "kind": "bouquet",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        107,
+        34,
+        1014,
+        1351
+      ],
+      "bytes": 164682,
+      "sha256": "e2c12e9c21d6413219bfef13ec73ba617786c3fd9a621286cc2e36f0d7eb592b"
+    },
+    {
+      "path": "assets/products/rose-white.webp",
+      "source": "bouquets/rose-white.webp",
+      "kind": "bouquet",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        105,
+        34,
+        1014,
+        1358
+      ],
+      "bytes": 171872,
+      "sha256": "fb73c8d77387d66977e7e49dbf557a582a1062eed4e2a4c91f7a6733d20fee08"
+    },
+    {
+      "path": "assets/seals/acr-clear-seal.webp",
+      "source": "seals/acr-clear-seal.webp",
+      "kind": "seal",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        20,
+        20,
+        279,
+        279
+      ],
+      "bytes": 26726,
+      "sha256": "9e0f63a952105cd2f8088c6bf53caa374ea58827667b2778c60cb3d486e96aeb"
+    },
+    {
+      "path": "assets/seals/acr-frost-seal.webp",
+      "source": "seals/acr-frost-seal.webp",
+      "kind": "seal",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        31,
+        28,
+        273,
+        279
+      ],
+      "bytes": 18324,
+      "sha256": "a76d781024857117af5a6ba0e5ff3d7b38748e64fb0a259357a55b9c7f247df2"
+    },
+    {
+      "path": "assets/seals/acr-rose-gold-seal.webp",
+      "source": "seals/acr-rose-gold-seal.webp",
+      "kind": "seal",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        31,
+        50,
+        274,
+        265
+      ],
+      "bytes": 14678,
+      "sha256": "1212c2cbfd2b01ecd1b4652f5ce90c46903009162cab45503509527eb3727bfb"
+    },
+    {
+      "path": "assets/seals/env-cream-seal.webp",
+      "source": "seals/env-cream-seal.webp",
+      "kind": "seal",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        48,
+        44,
+        258,
+        253
+      ],
+      "bytes": 10430,
+      "sha256": "2a72f5a5d6e5e79640b989835cfe7ac8bc94dee818e29e0412af572804a53b52"
+    },
+    {
+      "path": "assets/seals/env-floral-seal.webp",
+      "source": "seals/env-floral-seal.webp",
+      "kind": "seal",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        21,
+        20,
+        278,
+        279
+      ],
+      "bytes": 21532,
+      "sha256": "5209882f701bd14e8ede434b80e901ab7b0f3305e9f6881a4fa06b3b30a16944"
+    },
+    {
+      "path": "assets/seals/env-kraft-seal.webp",
+      "source": "seals/env-kraft-seal.webp",
+      "kind": "seal",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        20,
+        36,
+        275,
+        276
+      ],
+      "bytes": 11946,
+      "sha256": "73db5a4d5614a56e79898d4ec5f8eff047ab98aff9737f04b1c2a4d35d454b2a"
+    },
+    {
+      "path": "assets/seals/env-navy-gold-seal.webp",
+      "source": "seals/env-navy-gold-seal.webp",
+      "kind": "seal",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        34,
+        35,
+        275,
+        274
+      ],
+      "bytes": 13864,
+      "sha256": "2c796131fdde065ab9cc9c5e3adf44e8b53ece13a99db2ab0d872de7f5c7bada"
+    },
+    {
+      "path": "assets/seals/env-pink-heart-seal.webp",
+      "source": "seals/env-pink-heart-seal.webp",
+      "kind": "seal",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        20,
+        36,
+        270,
+        255
+      ],
+      "bytes": 12456,
+      "sha256": "e1d823071b5b1e8c059139761b6c5f87af7e7e0b890e0e4bd2bd7fc2e8eb0040"
+    },
+    {
+      "path": "assets/seals/env-vintage-seal.webp",
+      "source": "seals/env-vintage-seal.webp",
+      "kind": "seal",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        26,
+        25,
+        272,
+        273
+      ],
+      "bytes": 13164,
+      "sha256": "416a6e51b45ebcd32caa004507a7b1d67eec11d94f2f67f213b3955ad57a5a53"
+    },
+    {
+      "path": "assets/seals/env-watercolor-seal.webp",
+      "source": "seals/env-watercolor-seal.webp",
+      "kind": "seal",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        23,
+        20,
+        279,
+        275
+      ],
+      "bytes": 20364,
+      "sha256": "8249516c65e435e15a267939462216fa6d57921b6dd4775f6d59731ee84f344d"
+    },
+    {
+      "path": "assets/stems/filler-babys-breath.webp",
+      "source": "stems/filler-babys-breath.webp",
+      "kind": "filler",
+      "canvas": [
+        600,
+        1500
+      ],
+      "bbox": [
+        145,
+        728,
+        449,
+        1487
+      ],
+      "bytes": 63766,
+      "sha256": "44070a4fa4e8fe54ef28459255e6870768599c2b92ea3f511e6e8a46079c8dd3"
+    },
+    {
+      "path": "assets/stems/filler-eucalyptus.webp",
+      "source": "stems/filler-eucalyptus.webp",
+      "kind": "filler",
+      "canvas": [
+        600,
+        1500
+      ],
+      "bbox": [
+        141,
+        541,
+        456,
+        1480
+      ],
+      "bytes": 58496,
+      "sha256": "5fca95ba6d9294825f6b112f439d18a1136c3112d291309f75bc00639e9d4159"
+    },
+    {
+      "path": "assets/stems/stem-carnation.webp",
+      "source": "stems/stem-carnation.webp",
+      "kind": "stem",
+      "canvas": [
+        600,
+        1500
+      ],
+      "bbox": [
+        152,
+        703,
+        454,
+        1474
+      ],
+      "bytes": 34680,
+      "sha256": "d036652f4a798f1bdb422709528f09fa2980863e665efa471c277b7c7e5c6754"
+    },
+    {
+      "path": "assets/stems/stem-daisy.webp",
+      "source": "stems/stem-daisy.webp",
+      "kind": "stem",
+      "canvas": [
+        600,
+        1500
+      ],
+      "bbox": [
+        152,
+        723,
+        449,
+        1479
+      ],
+      "bytes": 36302,
+      "sha256": "58fa44b0b1677cc0e77b6d74bd32c7835eaabc4da5409c1afcf44e4ac2ac150b"
+    },
+    {
+      "path": "assets/stems/stem-lily-white.webp",
+      "source": "stems/stem-lily-white.webp",
+      "kind": "stem",
+      "canvas": [
+        600,
+        1500
+      ],
+      "bbox": [
+        151,
+        710,
+        448,
+        1488
+      ],
+      "bytes": 42884,
+      "sha256": "216168a2be825e9570a7b1198dac473ccbc96cb870a627566d9ed3b3de9e55af"
+    },
+    {
+      "path": "assets/stems/stem-orchid-purple.webp",
+      "source": "stems/stem-orchid-purple.webp",
+      "kind": "stem",
+      "canvas": [
+        600,
+        1500
+      ],
+      "bbox": [
+        86,
+        400,
+        503,
+        1487
+      ],
+      "bytes": 81468,
+      "sha256": "1b0391badf59bba62e1cbe0ca431e351394924bf0e3abc32ba7f8d5341973c51"
+    },
+    {
+      "path": "assets/stems/stem-peony-pink.webp",
+      "source": "stems/stem-peony-pink.webp",
+      "kind": "stem",
+      "canvas": [
+        600,
+        1500
+      ],
+      "bbox": [
+        154,
+        798,
+        450,
+        1488
+      ],
+      "bytes": 37484,
+      "sha256": "f49ae57575c450ce8a800e0028b07834f3aee5114edc8932f1ae476c7d6ecdc6"
+    },
+    {
+      "path": "assets/stems/stem-rose-pink.webp",
+      "source": "stems/stem-rose-pink.webp",
+      "kind": "stem",
+      "canvas": [
+        600,
+        1500
+      ],
+      "bbox": [
+        150,
+        754,
+        448,
+        1487
+      ],
+      "bytes": 33204,
+      "sha256": "d865dc65e4298190333dd41f0322244284a40f6ad7c4f7e2d1997c8fe024760f"
+    },
+    {
+      "path": "assets/stems/stem-rose-red.webp",
+      "source": "stems/stem-rose-red.webp",
+      "kind": "stem",
+      "canvas": [
+        600,
+        1500
+      ],
+      "bbox": [
+        145,
+        672,
+        447,
+        1478
+      ],
+      "bytes": 34684,
+      "sha256": "72c47918d2f90d2a0d13ac11dba8cc53f6ff7fdfcf06cacbe2308c3cd69d473f"
+    },
+    {
+      "path": "assets/stems/stem-rose-white.webp",
+      "source": "stems/stem-rose-white.webp",
+      "kind": "stem",
+      "canvas": [
+        600,
+        1500
+      ],
+      "bbox": [
+        152,
+        736,
+        454,
+        1488
+      ],
+      "bytes": 38262,
+      "sha256": "94d630084caef8e840f09350a9042ba9a9dd381344db75ca5e6968da2968fca5"
+    },
+    {
+      "path": "assets/stems/stem-sunflower.webp",
+      "source": "stems/stem-sunflower.webp",
+      "kind": "stem",
+      "canvas": [
+        600,
+        1500
+      ],
+      "bbox": [
+        147,
+        731,
+        451,
+        1488
+      ],
+      "bytes": 40608,
+      "sha256": "4e1a3374ea0a47188f090229fb251eef0046d709791c196eb3ccf9a3ef2ebf49"
+    },
+    {
+      "path": "assets/stems/stem-tulip-pink.webp",
+      "source": "stems/stem-tulip-pink.webp",
+      "kind": "stem",
+      "canvas": [
+        600,
+        1500
+      ],
+      "bbox": [
+        137,
+        523,
+        441,
+        1476
+      ],
+      "bytes": 37258,
+      "sha256": "e783e0f2776f00c0b2aad06f3dd657660d0a48ac9fb108e25b9f0271c316aec3"
+    },
+    {
+      "path": "assets/stems/stem-tulip-red.webp",
+      "source": "stems/stem-tulip-red.webp",
+      "kind": "stem",
+      "canvas": [
+        600,
+        1500
+      ],
+      "bbox": [
+        142,
+        472,
+        454,
+        1488
+      ],
+      "bytes": 40546,
+      "sha256": "2e129b3a3305c6d4c30d5aea4fde97c74f6a78d3070a325a361a115cdd0a8453"
+    },
+    {
+      "path": "assets/stems/stem-tulip-yellow.webp",
+      "source": "stems/stem-tulip-yellow.webp",
+      "kind": "stem",
+      "canvas": [
+        600,
+        1500
+      ],
+      "bbox": [
+        103,
+        370,
+        469,
+        1487
+      ],
+      "bytes": 46056,
+      "sha256": "8228f4231d445fd5ade3768004d38175167e9850dd3ce20e2e9591d3098e9d4d"
+    },
+    {
+      "path": "assets/wrapping/ribbon-gold.webp",
+      "source": "ribbons/ribbon-gold.webp",
+      "kind": "ribbon",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        303,
+        905,
+        817,
+        1337
+      ],
+      "bytes": 41810,
+      "sha256": "5531a01e5ab803248e88bc8ad0f615fb2ec39d8c24e70dd59eb3fc860647f9b2"
+    },
+    {
+      "path": "assets/wrapping/ribbon-pink.webp",
+      "source": "ribbons/ribbon-pink.webp",
+      "kind": "ribbon",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        303,
+        905,
+        817,
+        1337
+      ],
+      "bytes": 40632,
+      "sha256": "7f20d754f3029e84b8ce9c8fd595b376558e9a335d80ae78bae927044db16af5"
+    },
+    {
+      "path": "assets/wrapping/ribbon-red.webp",
+      "source": "ribbons/ribbon-red.webp",
+      "kind": "ribbon",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        303,
+        905,
+        817,
+        1337
+      ],
+      "bytes": 37912,
+      "sha256": "3f3445ac0b9920ade42e8f8faf6b6d1b64c25291d1e112631bb915401b5f64cf"
+    },
+    {
+      "path": "assets/wrapping/ribbon-white.webp",
+      "source": "ribbons/ribbon-white.webp",
+      "kind": "ribbon",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        303,
+        905,
+        817,
+        1337
+      ],
+      "bytes": 41182,
+      "sha256": "30cca973b8e068dcf87a1086bd6a358fe6bf59bb633f3b0e35d09cf5023ea98c"
+    },
+    {
+      "path": "assets/wrapping/sleeve-black-gold.webp",
+      "source": "sleeves/sleeve-black-gold.webp",
+      "kind": "sleeve",
+      "canvas": [
+        600,
+        1500
+      ],
+      "bbox": [
+        174,
+        703,
+        426,
+        1446
+      ],
+      "bytes": 25762,
+      "sha256": "9b9c481b506f92e3a979a6095ce42420987042bd1d257a899b387b014c5c6fb2"
+    },
+    {
+      "path": "assets/wrapping/sleeve-cream-red.webp",
+      "source": "sleeves/sleeve-cream-red.webp",
+      "kind": "sleeve",
+      "canvas": [
+        600,
+        1500
+      ],
+      "bbox": [
+        174,
+        703,
+        426,
+        1446
+      ],
+      "bytes": 29456,
+      "sha256": "57059f472bfcd32e339411d624c9c3ca99d758811c00e22f4e984bf87ceed2d7"
+    },
+    {
+      "path": "assets/wrapping/sleeve-kraft-red.webp",
+      "source": "sleeves/sleeve-kraft-red.webp",
+      "kind": "sleeve",
+      "canvas": [
+        600,
+        1500
+      ],
+      "bbox": [
+        174,
+        703,
+        426,
+        1446
+      ],
+      "bytes": 28476,
+      "sha256": "c4c11def2ffdb0ff4fec566b925937914ef17d559ef2767a833dec3a6133a302"
+    },
+    {
+      "path": "assets/wrapping/sleeve-pink-white.webp",
+      "source": "sleeves/sleeve-pink-white.webp",
+      "kind": "sleeve",
+      "canvas": [
+        600,
+        1500
+      ],
+      "bbox": [
+        174,
+        703,
+        426,
+        1446
+      ],
+      "bytes": 29824,
+      "sha256": "2f295a6ab632162e2b421b08230283e127241d571fdddf8dfac2f9a629bf1370"
+    },
+    {
+      "path": "assets/wrapping/wrap-black-back.webp",
+      "source": "wraps/wrap-black-back.webp",
+      "kind": "wrap-back",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        139,
+        61,
+        981,
+        898
+      ],
+      "bytes": 55252,
+      "sha256": "ed33d5f4f7ce417a8399a193c590397d7dcd73193faa69bf0176cfc9182479fc"
+    },
+    {
+      "path": "assets/wrapping/wrap-black-front.webp",
+      "source": "wraps/wrap-black-front.webp",
+      "kind": "wrap-front",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        183,
+        628,
+        937,
+        1356
+      ],
+      "bytes": 38314,
+      "sha256": "a1ae53a70edfd17282fb7ce787f4dc1b9593199d6fd4d79921e54c08a3f8d137"
+    },
+    {
+      "path": "assets/wrapping/wrap-cream-back.webp",
+      "source": "wraps/wrap-cream-back.webp",
+      "kind": "wrap-back",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        139,
+        61,
+        981,
+        898
+      ],
+      "bytes": 69338,
+      "sha256": "ae7c60851d3656e0007c988eaf1515d00929e0d3581581b631f8d3f58cabd1b4"
+    },
+    {
+      "path": "assets/wrapping/wrap-cream-front.webp",
+      "source": "wraps/wrap-cream-front.webp",
+      "kind": "wrap-front",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        183,
+        628,
+        937,
+        1356
+      ],
+      "bytes": 47446,
+      "sha256": "c551812302c265074ec1258956a2011aaba56ba4ae9193e68870f37f6b824efa"
+    },
+    {
+      "path": "assets/wrapping/wrap-kraft-back.webp",
+      "source": "wraps/wrap-kraft-back.webp",
+      "kind": "wrap-back",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        139,
+        61,
+        981,
+        898
+      ],
+      "bytes": 62774,
+      "sha256": "b127264caea1abd85014b29fb2e58ee3d35fb1d961bfc9b87ac260d67cc3792e"
+    },
+    {
+      "path": "assets/wrapping/wrap-kraft-front.webp",
+      "source": "wraps/wrap-kraft-front.webp",
+      "kind": "wrap-front",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        183,
+        628,
+        937,
+        1356
+      ],
+      "bytes": 46658,
+      "sha256": "18022f5727c2dc365b56af59c52383adb9a919558132c1a0242d5ccaa4c9e299"
+    },
+    {
+      "path": "assets/wrapping/wrap-pink-back.webp",
+      "source": "wraps/wrap-pink-back.webp",
+      "kind": "wrap-back",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        139,
+        61,
+        981,
+        898
+      ],
+      "bytes": 67846,
+      "sha256": "9020fe3d05cd6fad0895d412325371154d3ae788b7ab99c0b46343147477be89"
+    },
+    {
+      "path": "assets/wrapping/wrap-pink-front.webp",
+      "source": "wraps/wrap-pink-front.webp",
+      "kind": "wrap-front",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        183,
+        628,
+        937,
+        1356
+      ],
+      "bytes": 47948,
+      "sha256": "b677cdfb56ea2f66c37368cc2e3416f7c8f2eab881d4554511e3e2b435401ce8"
+    }
+  ]
+}

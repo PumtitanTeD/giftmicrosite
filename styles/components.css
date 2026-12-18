@@ -1,0 +1,935 @@
+/* components.css — ชิ้นส่วน UI: ปุ่ม, รายการ, ฟอร์ม, toast, หน้าผู้รับ, แถบตัวอย่าง
+ * ขั้นแกะของขวัญอยู่ใน unwrap.css / สีของหน้าผู้รับอยู่ใน themes.css
+ */
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 0 18px;
+  font: inherit; font-weight: 600;
+  border-radius: 999px; border: 1px solid transparent;
+  text-decoration: none; cursor: pointer;
+  white-space: nowrap;
+  transition: transform .08s ease, background-color .15s ease;
+}
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--primary); color: var(--primary-ink); }
+.btn-primary:hover { background: #b34a34; }
+.btn-secondary { background: var(--primary-soft); color: var(--primary); }
+.btn-ghost { background: transparent; color: var(--muted); border-color: var(--border); }
+.btn-sm { min-height: 44px; min-width: 44px; padding: 0 14px; font-size: .9rem; } /* เล็กด้วยตัวอักษร แต่เป้าแตะยังเป็น 44px */
+.btn-block { width: 100%; }
+
+/* ---------- หน้ารายการ ---------- */
+
+/* หน้าแนะนำผู้ใช้ใหม่: เรียงลงมา กึ่งกลาง — title → lead → 3 ขั้นตอน → ปุ่ม → note */
+.onboard {
+  display: grid; justify-items: center; gap: 14px;
+  text-align: center;
+  padding: 32px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+.onboard-art { width: 96px; height: 96px; object-fit: contain; }
+.onboard-title { text-wrap: balance; }
+/* ย่อหน้าภาษาไทย: balance หักกลางคำประสม (เช่น ความ/ทรงจำ) จึงใช้ pretty ซึ่งเลี่ยงบรรทัดท้ายสั้นโดยไม่เกลี่ยทั้งย่อหน้า */
+.onboard-lead, .onboard-note { text-wrap: pretty; }
+.onboard-title { font-size: 1.35rem; line-height: 1.4; }
+.onboard-lead { max-width: 34em; color: var(--muted); line-height: 1.7; }
+.onboard-steps {
+  list-style: none; margin: 4px 0; padding: 0;
+  display: grid; gap: 10px; justify-items: start;
+  counter-reset: onboard-step;
+  text-align: start;
+}
+.onboard-steps li {
+  counter-increment: onboard-step;
+  display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: center; gap: 10px;
+}
+.onboard-steps li::before {
+  content: counter(onboard-step);
+  display: grid; place-items: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--primary-soft); color: var(--primary);
+  font-weight: 700; font-size: .9rem;
+}
+.onboard-note { max-width: 30em; color: var(--muted); font-size: .85rem; line-height: 1.6; }
+
+.empty-icon { font-size: 3rem; line-height: 1; }
+
+.gift-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+
+.gift-card {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+.thumb {
+  --thumb-px: 64; /* ขนาดกรอบ (ไม่มีหน่วย — รูปย่อลูกโป่ง S21 ใช้คำนวณสเกล) */
+  width: calc(var(--thumb-px) * 1px); height: calc(var(--thumb-px) * 1px); border-radius: var(--radius-sm);
+  object-fit: cover; background: var(--primary-soft);
+}
+.thumb-empty { display: grid; place-items: center; font-size: 1.6rem; }
+/* หลายรูป (S17): ป้าย "{n} รูป" มุมล่างขวาของรูปย่อ */
+.thumb-wrap { position: relative; display: block; width: max-content; height: max-content; }
+.thumb-wrap .thumb { display: block; }
+.thumb-badge {
+  position: absolute; right: 3px; bottom: 3px;
+  padding: 1px 6px; border-radius: 999px;
+  font-size: .75rem; font-weight: 600; line-height: 1.5;
+  color: var(--surface); background: var(--text);
+}
+.thumb-empty[data-theme] { background: var(--gift-bg); } /* ไม่มีรูป: พื้นตามธีมของของขวัญ */
+.thumb-product { object-fit: contain; padding: 3px; background: var(--gift-bg); } /* ไม่มีรูป แต่มีช่อดอกไม้: เห็นทั้งช่อ บนพื้นตามธีม */
+.gift-meta { min-width: 0; overflow-wrap: anywhere; } /* ชื่อยาวไม่มีเว้นวรรคต้องตัดบรรทัดได้ ไม่ล้นการ์ด */
+.gift-to { font-size: 1.05rem; }
+.gift-snippet {
+  margin-top: 4px; color: var(--text);
+  overflow: hidden; text-overflow: ellipsis;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+.gift-actions { grid-column: 1 / -1; display: flex; gap: 8px; justify-content: flex-end; }
+
+/* ของขวัญที่เปิดไม่ได้ (ท้ายหน้ารายการ) — สีจาง ไม่แย่งความสนใจจากรายการหลัก */
+.unreadable { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border); display: grid; gap: 8px; }
+.unreadable-title { font-size: 1rem; line-height: 1.5; margin: 0; }
+.unreadable-list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; }
+.unreadable-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 12px;
+  border: 1px dashed var(--border); border-radius: var(--radius-sm);
+}
+.unreadable-meta { min-width: 0; overflow-wrap: anywhere; }
+.unreadable-name { font-weight: 600; }
+
+/* ---------- ฟอร์ม ---------- */
+
+.form { display: grid; gap: 18px; }
+.field { display: grid; gap: 6px; position: relative; }
+.field label, .field .label { font-weight: 600; }
+
+.field input[type="text"],
+.field textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+.field textarea { resize: vertical; min-height: 140px; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 3px rgba(47, 111, 219, .18); }
+
+.counter { justify-self: end; }
+.counter-warn { color: var(--danger); }
+
+.field-error { color: var(--danger); font-size: .925rem; }
+.field-error[hidden] { display: none; }
+
+.field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: var(--danger); }
+
+/* รูปความทรงจำ (S17 อัลบั้ม — components/photo-picker.js): grid การ์ดรูป + ช่อง "+ เพิ่มรูป" */
+.photo-field .choice-hint { margin: -2px 0 2px; }
+.photo-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+.photo-item {
+  display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; align-items: start;
+  padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg);
+}
+.photo-thumb {
+  width: 76px; aspect-ratio: 4 / 5; object-fit: cover;
+  border-radius: calc(var(--radius-sm) - 2px); background: var(--surface);
+}
+.photo-item-body { display: grid; gap: 4px; min-width: 0; }
+.photo-item-label { font-weight: 600; color: var(--muted); }
+.photo-item-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+.photo-move { font-size: 1.25rem; line-height: 1; padding: 0; }
+.photo-move[aria-disabled="true"] { opacity: .4; cursor: default; }
+.photo-add {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 96px; height: 100%; padding: 16px;
+  border: 2px dashed var(--border); border-radius: var(--radius-sm);
+  color: var(--muted); cursor: pointer; text-align: center; font-weight: 600;
+}
+.photo-field.is-empty .photo-add { min-height: 120px; }
+.photo-add:hover { border-color: var(--primary); color: var(--primary); }
+.photo-add-icon { font-size: 1.5rem; line-height: 1; }
+/* input[type=file] ซ่อนแบบ visually-hidden แต่ยังรับ focus จากคีย์บอร์ด → แสดง focus ที่ส่วนที่มองเห็น */
+#f-photo:focus-visible ~ .photo-grid .photo-add { outline: 3px solid var(--focus); outline-offset: 2px; }
+.photo-status:empty, .photo-notice[hidden] { display: none; }
+.photo-notice { color: var(--text); }
+
+/* S17: ส่วนที่มีรายการเดิมที่ระบบไม่รู้จัก (หน้าแก้ไข) — เก็บไว้เหมือนเดิมจนกว่าผู้ใช้จะเลือกใหม่ */
+.keep-notice {
+  margin: 0; padding: 8px 12px; border-radius: var(--radius-sm);
+  background: var(--bg); border: 1px dashed var(--border); color: var(--text);
+}
+.keep-notice[hidden] { display: none; }
+
+/* ---------- ตัวเลือกแบบการ์ด (ธีม, ช่อดอกไม้) ---------- */
+/* โครงมาจาก src/ui/components/choice-cards.js
+ * radio จริงถูกซ่อนแบบ visually-hidden: ใช้ Tab + ลูกศรได้ตามปกติ การ์ดคือส่วนที่มองเห็น
+ */
+
+.choice-group { min-width: 0; margin: 0; padding: 0; border: 0; }
+.choice-group legend { padding: 0; margin-bottom: 6px; font-weight: 600; }
+.choice-hint { margin: -4px 0 8px; }
+.choice-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } /* 3 คอลัมน์ทั้งมือถือและ desktop */
+.choice-option-wide { grid-column: 1 / -1; } /* แถบเต็มความกว้าง เช่น "ไม่ใส่ดอกไม้" */
+.choice-option-wide .choice-card { display: flex; align-items: center; min-height: 44px; padding: 8px 40px 8px 12px; }
+.choice-option-wide .choice-check { top: 50%; margin-top: -11px; }
+.choice-status { min-height: 1.5em; margin-top: 8px; } /* จองความสูงไว้ กันฟอร์มขยับเมื่อข้อความเปลี่ยน */
+.choice-option { position: relative; display: block; min-width: 0; cursor: pointer; }
+.choice-card {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 2px;
+  height: 100%;
+  padding: 6px 6px 8px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+}
+.choice-media { display: block; margin-bottom: 4px; border-radius: 6px; }
+.choice-title .nobr { white-space: nowrap; } /* ช่วงของชื่อที่ห้ามตัดกลาง (titleParts) */
+/* ชื่อในการ์ด: ตัดบรรทัดที่ขอบคำเท่านั้น (ไม่หั่นกลางคำไทย) ได้สูงสุด 2 บรรทัด — คำที่ยาวกว่าการ์ดจริงๆ จึงค่อยหั่น
+ * จอแคบการ์ดกว้าง ~60–80px: ชื่ออย่าง "ทิวลิปคละสี" ขึ้นบรรทัดสองแทนการชนขอบ (S11) */
+.choice-title { font-size: .9rem; font-weight: 600; line-height: 1.3; overflow-wrap: break-word; word-break: normal; padding: 0 2px; }
+.choice-desc { font-size: .75rem; line-height: 1.35; color: var(--muted); }
+.choice-check {
+  position: absolute; top: 10px; right: 10px; /* อยู่ในการ์ด ทับมุมของ media — ไม่ยื่นออกนอกการ์ด */
+  display: none; place-items: center;
+  width: 22px; height: 22px;
+  font-size: .8rem; font-weight: 700; line-height: 1;
+  color: var(--primary-ink);
+  background: var(--primary);
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+}
+.choice-option input:checked + .choice-card { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.choice-option input:checked + .choice-card .choice-check { display: grid; }
+.choice-option input:focus-visible + .choice-card { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* จอแคบมาก (320px): การ์ดกว้างไม่ถึง 80px — ลดช่องไฟและขนาดชื่อ ให้ชื่อยาวอย่าง "ทานตะวัน" อยู่บรรทัดเดียวโดยไม่ถูกหั่นกลางคำ */
+@media (max-width: 359px) {
+  .choice-options { gap: 6px; }
+  .choice-card { padding: 5px 4px 7px; }
+  .choice-title { font-size: .8rem; padding: 0; }
+  .panel.form { padding-left: 12px; padding-right: 12px; } /* ได้ที่ให้ชื่อช่อเพิ่ม ~5px ต่อการ์ด */
+}
+
+/* ตัวอย่างธีม: พื้นและกล่องในสีของธีมนั้น (data-theme) */
+.theme-preview { display: grid; place-items: center; height: 72px; background: var(--gift-bg); }
+
+/* แถบกรองตามโอกาส (ตัวเลือกช่อดอกไม้ + ภาษาดอกไม้) เลื่อนแนวนอนได้เฉพาะในแถบ (หน้าไม่เลื่อนแนวนอน)
+ * padding เผื่อขอบ focus (3px + offset 2px) ไม่ให้ถูกตัดโดย overflow ของแถบ */
+.occasion-filter {
+  display: flex; gap: 8px;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  margin: 0 0 10px; padding: 5px;
+  scrollbar-width: thin;
+}
+.occasion-chip { flex: none; }
+/* ไม่มี scrollbar — บอกว่าเลื่อนได้ด้วยขอบจางเฉพาะฝั่งที่ยังมีตัวเลือกซ่อนอยู่ (scroll-strip.js ใส่ can-left / can-right)
+ * ใช้กับแถบกรองตามโอกาสและแท็บของขวัญหลัก (S20) */
+.scroll-strip { --fade: 28px; scrollbar-width: none; }
+.scroll-strip::-webkit-scrollbar { display: none; }
+.scroll-strip.can-right { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--fade)), transparent); mask-image: linear-gradient(to right, #000 calc(100% - var(--fade)), transparent); }
+.scroll-strip.can-left { -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade)); mask-image: linear-gradient(to right, transparent, #000 var(--fade)); }
+.scroll-strip.can-left.can-right {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+}
+.choice-footer { display: grid; gap: 2px; }
+.choice-picked { margin: 8px 0 0; font-weight: 600; color: var(--text); }
+.choice-picked + .choice-status { margin-top: 0; }
+/* ช่อที่เลือก: ขอบ + เงาเรืองสี accent ของช่อนั้น (--choice-accent ตั้งจาก JS) */
+.product-picker .choice-option input:checked + .choice-card {
+  border-color: var(--choice-accent, var(--primary));
+  box-shadow: 0 0 0 1px var(--choice-accent, var(--primary)), 0 0 16px color-mix(in srgb, var(--choice-accent, var(--primary)) 50%, transparent);
+}
+
+/* ภาพช่อดอกไม้ในตัวเลือก: width/height ใน HTML จองพื้นที่ไว้ก่อนภาพโหลด */
+.product-media { width: 100%; height: auto; object-fit: contain; background: var(--bg); }
+
+.spinner {
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid var(--border); border-top-color: var(--primary);
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- toast ---------- */
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  width: max-content; max-width: calc(100% - 32px); /* left: 50% ทำให้กว้างได้แค่ครึ่งจอ ถ้าไม่กำหนด width */
+  text-align: center; text-wrap: balance;
+  background: var(--text); color: #fff;
+  padding: 10px 18px; border-radius: 999px;
+  box-shadow: var(--shadow); z-index: 20;
+}
+.toast[hidden] { display: none; }
+
+/* ---------- แผงข้อความ ---------- */
+
+.not-found { display: grid; justify-items: center; gap: 12px; text-align: center; }
+
+/* ---------- หน้าผู้รับ ---------- */
+/* สีใช้ตัวแปร --gift-* จาก themes.css เท่านั้น ส่วนนี้กำหนดแค่ layout */
+
+body.is-view .topbar { display: none; }
+body.is-view .container { max-width: none; padding: 0; }
+
+.gift-view {
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+  row-gap: 16px;
+  padding: 72px var(--gutter) 48px;
+  background: var(--gift-bg);
+  color: var(--gift-text);
+  /* ส่วนที่ลอยออกนอกกรอบตอนแกะ (ฝา) ต้องไม่ทำให้เกิด scroll */
+  overflow: hidden;
+  overflow: clip;
+}
+
+.gift-view-card {
+  width: 100%;
+  max-width: 480px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  padding: 28px 22px;
+  background: var(--gift-surface);
+  border: var(--gift-card-border);
+  border-radius: var(--gift-radius);
+  box-shadow: var(--gift-card-shadow);
+  overflow-wrap: anywhere;
+}
+
+.gift-view-head { text-align: center; }
+.gift-view-eyebrow {
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: var(--gift-eyebrow-tracking);
+  color: var(--gift-accent);
+}
+.gift-view-to {
+  margin-top: 2px;
+  font-size: 1.75rem;
+  font-weight: var(--gift-name-weight);
+  line-height: 1.3;
+  color: var(--gift-text);
+}
+.gift-view-head::after {
+  content: "";
+  display: block;
+  width: var(--gift-rule-width); height: var(--gift-rule-height);
+  margin: 14px auto 0;
+  border-radius: 999px;
+  background: var(--gift-accent);
+}
+
+.gift-view-photo {
+  width: 100%;
+  height: auto; /* สัดส่วนจาก width/height ของ <img> (จองพื้นที่ก่อนรูปถอดรหัสเสร็จ) */
+  max-height: 60vh;
+  object-fit: contain;
+  border-radius: var(--gift-photo-radius);
+  background: var(--gift-bg); /* รูปแนวตั้งที่สูงเกิน จะเห็นพื้นนี้เป็นกรอบซ้ายขวา */
+}
+
+/* ช่อดอกไม้ (block product): ป้ายเล็ก "ชื่อช่อ · ความหมาย" ใต้ชื่อผู้รับ — ภาพช่ออยู่นอกการ์ด (unwrap.css) */
+.gift-view-product-label {
+  margin-top: -8px; /* ชิดเส้นใต้ชื่อ ให้อ่านเป็นส่วนหนึ่งของหัวการ์ด */
+  font-size: .9375rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--gift-accent);
+}
+
+.gift-view-message {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.gift-view-foot { text-align: right; }
+.gift-view-sign { font-size: 1.0625rem; font-weight: 600; }
+.gift-view-date {
+  display: block;
+  margin-top: 2px;
+  font-size: .8125rem;
+  color: var(--gift-muted);
+}
+
+/* ---------- แถบของผู้สร้าง ---------- */
+/* ใช้สีของแอป ไม่ใช่สีของธีม เพื่อให้เห็นว่าไม่ใช่ส่วนหนึ่งของของขวัญ */
+
+.preview-bar {
+  position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
+  z-index: 15;
+  display: flex; align-items: center; gap: 10px;
+  max-width: calc(100% - 24px);
+  padding: 4px 4px 4px 14px;
+  font-size: .875rem; white-space: nowrap;
+  color: #fff;
+  background: rgba(43, 39, 36, .9);
+  border: 1px solid rgba(255, 255, 255, .22); /* ให้เห็นขอบแถบบนธีมพื้นมืด */
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+}
+.preview-bar-back {
+  display: inline-flex; align-items: center;
+  min-height: 44px; padding: 0 16px;
+  font-weight: 600; text-decoration: none;
+  color: #fff;
+  background: rgba(255, 255, 255, .18);
+  border-radius: 999px;
+}
+.preview-bar-back:hover { background: rgba(255, 255, 255, .28); }
+.preview-bar :focus-visible { outline-color: #fff; } /* แถบพื้นมืด: ขอบ focus สีขาว */
+
+/* ---------- desktop ---------- */
+
+@media (min-width: 640px) {
+  .gift-card { grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; }
+  .thumb { --thumb-px: 72; }
+  .gift-actions { grid-column: auto; flex-direction: column; }
+
+  .gift-view-card { padding: 40px 36px; gap: 26px; }
+  .gift-view-to { font-size: 2rem; }
+  .gift-view-message { font-size: 1.1875rem; }
+}
+
+/* ---------- ข้อความหลายหน้า (หน้าสร้าง) ---------- */
+/* 1 หน้า: หน้าตาเหมือนช่องข้อความเดิม / หลายหน้า: แต่ละหน้าเป็นกรอบมีหัว "หน้า n" + ปุ่มลบ */
+.message-field { gap: 10px; }
+.message-pages { display: grid; gap: 12px; }
+.message-page { display: grid; gap: 6px; }
+.message-page.is-multi { padding: 10px 12px 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); }
+.message-page-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.message-page-label { font-weight: 600; }
+.message-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.message-pages-max { margin: 0; }
+
+/* ---------- เทมเพลตข้อความ (หน้าสร้าง ใต้ช่องข้อความ) ---------- */
+.template-picker { display: grid; gap: 10px; }
+.template-toggle { justify-self: start; }
+.template-panel { display: grid; gap: 12px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); }
+.template-panel[hidden] { display: none; }
+.template-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.template-title { margin: 0; font-size: 1rem; }
+/* chip โอกาส: radio จริงซ่อนแบบ visually-hidden — ลูกศรเปลี่ยนโอกาสได้ / ขึ้นบรรทัดใหม่แทนการล้นจอ */
+.template-occasions { display: flex; flex-wrap: wrap; gap: 8px; }
+.template-chip, .occasion-chip { position: relative; cursor: pointer; }
+.template-chip span, .occasion-chip span {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
+  font-size: .9rem; white-space: nowrap;
+}
+.template-chip input:checked + span, .occasion-chip input:checked + span { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.template-chip input:focus-visible + span, .occasion-chip input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.template-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.template-card { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+.template-text { margin: 0; line-height: 1.6; overflow-wrap: anywhere; }
+.template-card .btn { justify-self: end; }
+
+/* ---------- จัดช่อเอง / ดอกเดียว (S14) ---------- */
+/* ภาพประกอบ (bouquet-composer.js): กรอบตามสัดส่วน canvas ทุกชั้นวางด้วย % จึงย่อขยายตามความกว้างกรอบ */
+.composer { position: relative; display: block; width: 100%; aspect-ratio: var(--composer-ratio); overflow: clip; } /* ก้านที่หมุนเลยกรอบไม่นับเป็น overflow ของหน้า (มองไม่เห็นอยู่แล้ว: ตัดด้วย clip-path) */
+.composer-clip { position: absolute; inset: 0; }
+.composer-layer { position: absolute; display: block; height: auto; max-width: none; pointer-events: none; user-select: none; }
+/* หัวดอกครอปสี่เหลี่ยมจัตุรัส (ตำแหน่งภาพตั้งจาก STEM_HEADS) */
+.stem-head { position: relative; display: block; width: 100%; aspect-ratio: 1; overflow: hidden; overflow: clip; border-radius: 8px; background: var(--bg); }
+.stem-head-img { position: absolute; display: block; height: auto; max-width: none; }
+.stem-head-img.is-thumb { position: static; width: 100%; height: 100%; } /* รูปย่อหัวดอกที่ครอปไว้แล้ว (S15) */
+
+/* ส่วนดอกไม้: "ไม่ใส่ดอกไม้" + แถบโหมด (radio แบบ segmented) */
+.flower-field { display: grid; gap: 12px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.flower-field > legend { padding: 0; margin-bottom: 4px; font-weight: 600; }
+.flower-none, .flower-mode { position: relative; cursor: pointer; }
+.flower-none span {
+  display: flex; align-items: center; min-height: 44px; padding: 8px 12px;
+  background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius-sm);
+}
+.flower-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 3px; gap: 3px; border-radius: 999px; background: var(--primary-soft); }
+.flower-mode span {
+  display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 6px;
+  border-radius: 999px; font-size: .9rem; font-weight: 600; color: var(--primary); text-align: center;
+}
+.flower-none input:checked + span { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.flower-mode input:checked + span { background: var(--primary); color: var(--primary-ink); }
+.flower-none input:focus-visible + span,
+.flower-mode input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.flower-panel { display: grid; gap: 12px; min-width: 0; }
+
+/* วงกลมสี (ปลอก กระดาษห่อ ริบบิ้น): radio — ชื่อสีอยู่ใน label แบบ visually-hidden */
+.swatch-group { min-width: 0; margin: 0; padding: 0; border: 0; }
+.swatch-group > legend { padding: 0; margin-bottom: 6px; font-size: .9rem; font-weight: 600; }
+.swatches { display: flex; flex-wrap: wrap; gap: 6px; }
+.swatch { position: relative; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+.swatch-dot { width: 32px; height: 32px; border-radius: 50%; background: var(--swatch); border: 1px solid var(--border); }
+.swatch input:checked + .swatch-dot { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary); }
+.swatch input:focus-visible + .swatch-dot { outline: 3px solid var(--focus); outline-offset: 4px; }
+
+/* ดอกเดียว: grid หัวดอก + ตัวอย่างดอก + ปลอก */
+.stem-preview { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: center; }
+.stem-preview .composer { width: 96px; }
+.stem-preview-text { margin: 0; }
+
+/* จัดช่อเอง: ภาพตัวอย่าง + รายการดอก + ตัวนับ */
+/* มือถือ: ภาพตัวอย่าง sticky ใต้ topbar ระหว่างเลื่อนรายการ
+ * ติดอยู่แล้วย่อเหลือสูง ~155px: ภาพกว้าง 112 (สูง 140 ตามสัดส่วน 1400/1120) + ตัวนับอยู่ข้างภาพแทนใต้ภาพ */
+.custom-sentinel { height: 1px; margin-bottom: -1px; }
+.custom-preview {
+  position: sticky; top: var(--topbar-h); z-index: 5;
+  display: grid; justify-items: center; gap: 6px;
+  padding: 6px 0 8px;
+  background: var(--surface);
+  border-bottom: 1px solid transparent;
+}
+.custom-preview.is-stuck { border-bottom-color: var(--border); box-shadow: 0 6px 12px -10px rgba(43, 39, 36, .35); }
+.custom-preview.is-stuck { grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 16px; }
+.custom-preview.is-stuck .custom-art { width: 112px; }
+.custom-preview.is-stuck .custom-empty { display: none; }
+.custom-controls { display: grid; gap: 12px; min-width: 0; }
+@media (min-width: 768px) {
+  /* desktop: ภาพตัวอย่างอยู่ข้างรายการ (sticky ตามการเลื่อน ไม่ย่อ) */
+  .flower-panel[data-mode="custom"] { grid-template-columns: 240px minmax(0, 1fr); align-items: start; column-gap: 20px; }
+  .flower-panel[data-mode="custom"] .custom-sentinel { grid-column: 1 / -1; }
+  .custom-preview { top: calc(var(--topbar-h) + 12px); border: 0; }
+  .custom-preview.is-stuck { grid-template-columns: none; box-shadow: none; }
+  .custom-preview.is-stuck .custom-art { width: min(220px, 70%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .custom-art { transition: width .2s ease; }
+}
+.custom-art { width: min(220px, 70%); } /* กว้างประมาณ 220px บนมือถือ — composer ข้างในเต็มกรอบนี้ */
+.custom-empty { margin: 0; color: var(--muted); }
+.custom-count { margin: 0; font-weight: 600; text-align: center; }
+.custom-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.custom-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 2px 0; }
+.custom-row .stem-head { width: 44px; }
+.custom-name { min-width: 0; overflow-wrap: break-word; }
+.stepper { display: flex; align-items: center; gap: 4px; }
+.stepper-btn {
+  width: 44px; height: 44px; padding: 0;
+  font: inherit; font-size: 1.25rem; font-weight: 700; line-height: 1;
+  color: var(--primary); background: var(--primary-soft); border: 0; border-radius: 50%; cursor: pointer;
+}
+.stepper-btn[aria-disabled="true"] { opacity: .4; cursor: default; }
+.stepper-value { min-width: 2ch; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }
+.custom-section-title { margin: 6px 0 2px; font-size: .9rem; font-weight: 600; color: var(--muted); }
+
+/* รูปย่อในหน้ารายการ: ช่อจัดเอง / หัวดอก */
+.thumb-composer { display: grid; place-items: center; overflow: hidden; }
+.thumb-composer .composer { width: 80%; }
+.thumb-composer .stem-head { width: 100%; height: 100%; border-radius: 0; }
+
+
+/* ---------- หัวหน้ารายการ: ลิงก์ภาษาดอกไม้ + ปุ่มสร้าง ---------- */
+.page-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- ภาษาดอกไม้ (หน้า #/flowers และ dialog ในหน้าสร้าง) — S15 ---------- */
+.flower-guide { display: grid; gap: 12px; min-width: 0; }
+.flower-guide-lead { margin: 0; }
+.flower-guide .occasion-filter { margin: 0; }
+.flower-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.flower-card {
+  display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; align-items: start;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+.flower-card[hidden] { display: none; }
+.flower-card-media { display: grid; place-items: center; aspect-ratio: 4 / 5; background: var(--bg); border-radius: var(--radius-sm); overflow: hidden; }
+.flower-card-media img { width: 100%; height: 100%; object-fit: contain; }
+.flower-card-body { display: grid; gap: 6px; min-width: 0; justify-items: start; }
+.flower-card-name { margin: 0; font-size: 1.05rem; line-height: 1.4; }
+.flower-card-meaning { margin: 0; font-weight: 600; color: var(--primary); }
+.flower-card-desc { margin: 0; color: var(--text); }
+.flower-suits { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.flower-suits-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.flower-suit { padding: 2px 10px; border-radius: 999px; background: var(--primary-soft); color: var(--text); }
+.flower-send { margin-top: 4px; }
+.flower-guide-note { margin: 4px 0 0; }
+@media (min-width: 768px) {
+  .flowers-page .flower-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .flower-card { grid-template-columns: 104px minmax(0, 1fr); }
+}
+
+/* ปุ่มเปิด dialog ในส่วนดอกไม้ของหน้าสร้าง */
+.flower-guide-open { justify-self: start; }
+
+/* dialog: modal — มือถือชิดล่าง / จอกว้างอยู่กลางจอ / หัว dialog อยู่กับที่ เนื้อหาเลื่อนในกล่อง */
+.flower-dialog {
+  width: 100%; max-width: 640px;
+  max-height: 90vh; max-height: 90dvh;
+  margin: auto auto 0;
+  padding: 0;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius) var(--radius) 0 0;
+  box-shadow: var(--shadow);
+}
+.flower-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.flower-dialog::backdrop { background: rgba(43, 39, 36, .45); }
+.flower-dialog-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.flower-dialog-head h2 { margin: 0; font-size: 1.2rem; min-width: 0; }
+.flower-dialog-close { flex: none; }
+.flower-dialog-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 12px 16px calc(16px + env(safe-area-inset-bottom)); }
+@media (min-width: 768px) {
+  .flower-dialog { margin: auto; border-radius: var(--radius); }
+}
+
+/* ---------- ชุดเทศกาลแตะเดียว (S18 — src/ui/components/festival-kits.js) บนสุดของหน้าสร้าง ---------- */
+.festival-kits { display: grid; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.festival-title { margin: 0; font-size: 1rem; }
+.festival-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.festival-card {
+  width: 100%; min-height: 44px;
+  display: grid; gap: 6px; padding: 6px;
+  font: inherit; color: var(--text); text-align: center;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.festival-card:hover { border-color: var(--primary); }
+.festival-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.festival-media {
+  display: grid; place-items: center;
+  aspect-ratio: 1; overflow: hidden;
+  border-radius: calc(var(--radius-sm) - 4px);
+  background: var(--gift-bg); /* พื้นสีของธีมเทศกาล (data-theme) */
+}
+.festival-media img { width: 78%; height: auto; }
+.festival-name { font-size: .875rem; font-weight: 600; line-height: 1.3; overflow-wrap: break-word; }
+
+/* ---------- ของขวัญหลัก (S19 — src/ui/components/hero-picker.js / cake-picker.js) ----------
+ * แถบ "ไม่ใส่ของขวัญ" + แท็บหมวด (hero-kinds) ใช้รูปแบบเดียวกับแถบโหมดเดิม / แท็บดอกไม้มีแถบโหมดย่อย (flower-submodes)
+ */
+.hero-panel { display: grid; gap: 12px; min-width: 0; }
+.hero-panel[hidden] { display: none; }
+.flower-submodes { background: var(--bg); }
+.cake-panel { align-items: start; }
+/* S20: 4 แท็บ (ดอกไม้ | เค้ก | ช็อกโกแลต | ตุ๊กตา) — กว้างพอ = เต็มแถบเท่ากัน / จอแคบ = เลื่อนได้ในแถบ (.scroll-strip ขอบจาง) */
+.hero-kinds { display: flex; overflow-x: auto; overscroll-behavior-x: contain; }
+.hero-kinds .flower-mode { flex: 1 0 auto; }
+.hero-kinds .flower-mode span { padding: 0 14px; white-space: nowrap; }
+.hero-kinds .flower-mode input:focus-visible + span { outline-offset: -3px; } /* ขอบ focus อยู่ในแท็บ — แถบเลื่อนได้ตัดส่วนที่ยื่นออกนอกแถบ */
+/* ลูกโป่ง (S20 balloon-picker.js): การ์ด checkbox — ภาพครอปเฉพาะตัวลูกโป่ง (ไฟล์ 400×1000 ตัวอยู่ที่ y ~220–700) */
+.balloon-media { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 45%; background: var(--bg); }
+.cake-preview {
+  display: grid; justify-items: center; gap: 4px;
+  padding: 10px; border-radius: var(--radius-sm); background: var(--bg);
+}
+.cake-art { width: min(220px, 70%); }
+.cake-preview-label { margin: 0; text-align: center; font-weight: 600; }
+.cake-controls { display: grid; gap: 12px; min-width: 0; }
+.cake-media { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: contain; background: var(--bg); }
+.cake-count .stepper { justify-self: start; }
+@media (min-width: 720px) {
+  .cake-panel { grid-template-columns: 240px minmax(0, 1fr); column-gap: 20px; }
+  .cake-preview { position: sticky; top: calc(var(--topbar-h) + 12px); }
+  .cake-art { width: 100%; }
+}
+/* รูปย่อหน้ารายการของเค้ก: ครอปให้เห็นเค้กเต็มกรอบ (เทียนสูงเลยกรอบบนได้) */
+.thumb-composer .composer-cake-art { width: 96%; }
+
+/* ---------- สติกเกอร์ (S21 — src/ui/components/sticker-picker.js) ----------
+ * แถบหมวดใช้ chip แบบแถบกรอง (.occasion-filter + scroll-strip) / grid 4 คอลัมน์ / checkbox จริงซ่อนแบบ visually-hidden
+ * ครบ 4 ชิ้น: การ์ดที่ยังไม่เลือกจางลง (is-locked + aria-disabled ที่ checkbox) */
+.sticker-options { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sticker-options[hidden] { display: none; }
+.sticker-media { width: 100%; height: auto; aspect-ratio: 1; padding: 2px; background: var(--bg); }
+/* 4 คอลัมน์ การ์ดแคบกว่าตัวเลือกอื่น: ชื่ออย่าง "ต้นคริสต์มาส" "กล่องของขวัญ" ต้องจบใน 2 บรรทัดโดยไม่หั่นกลางคำ (375px) */
+.sticker-options .choice-card { padding-left: 4px; padding-right: 4px; }
+.sticker-options .choice-title { font-size: .8rem; padding: 0; }
+@media (max-width: 359px) {
+  .sticker-options .choice-card { padding-left: 3px; padding-right: 3px; }
+  .sticker-options .choice-title { font-size: .75rem; }
+}
+.sticker-option.is-locked { cursor: not-allowed; }
+.sticker-option.is-locked .choice-card { opacity: .45; }
+.sticker-status { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-bottom: 0; }
+.sticker-count { font-weight: 600; font-variant-numeric: tabular-nums; }
+.sticker-full[hidden] { display: none; }
+.sticker-picked { display: grid; gap: 6px; margin-top: 6px; }
+.sticker-picked[hidden] { display: none; }
+.sticker-picked-title { margin: 0; font-weight: 600; }
+.sticker-picked-list { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 6px 0 0; list-style: none; }
+/* ปุ่มเอาออก = ภาพสติกเกอร์ + ป้าย × ที่มุม (ทั้งปุ่มกดได้ 56px) */
+.sticker-remove {
+  position: relative; display: grid; place-items: center;
+  width: 56px; height: 56px; padding: 4px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.sticker-remove:hover { border-color: var(--primary); }
+.sticker-remove:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.sticker-remove-img { width: 100%; height: 100%; }
+.sticker-remove-x {
+  position: absolute; top: -6px; right: -6px;
+  display: grid; place-items: center; width: 22px; height: 22px;
+  font-size: .9rem; font-weight: 700; line-height: 1;
+  color: var(--surface); background: var(--text);
+  border: 2px solid var(--surface); border-radius: 50%;
+}
+
+/* ---------- ลายเซ็นมือ (S21 — src/ui/components/signature-pad.js) ----------
+ * แผ่น 5:2 กว้างเต็มฟอร์ม / touch-action: none เฉพาะบนแผ่น (นอกแผ่นเลื่อนหน้าได้ตามปกติ) / สีหมึก = color ของ canvas */
+.signature-title { margin: 0; font-weight: 600; }
+.signature-hint { margin: -4px 0 0; }
+.signature-pad { position: relative; }
+.signature-pad::after { /* เส้นบรรทัดจางๆ ให้รู้ว่าเซ็นตรงไหน (ไม่รับ pointer) */
+  content: ""; position: absolute; left: 8%; right: 8%; bottom: 26%;
+  border-bottom: 1px dashed var(--border); pointer-events: none;
+}
+.signature-canvas {
+  display: block; width: 100%; height: auto; aspect-ratio: 5 / 2;
+  color: var(--text); background: var(--bg);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair;
+}
+.signature-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.signature-actions .btn[aria-disabled="true"] { opacity: .45; cursor: default; }
+
+/* ---------- รูปย่อหน้ารายการ: ลูกโป่งอย่างเดียว (S21 — balloons.js buildBalloonThumb) ----------
+ * กลุ่มลูกโป่งชุดเดียวกับหน้าผู้รับ วางที่ขนาดสมมติแล้วย่อทั้งกลุ่มให้พอดีกรอบ (--thumb-fit × ขนาดกรอบ) */
+.thumb-balloons-art { position: relative; display: block; width: 100%; height: 100%; }
+.thumb-balloons .gift-balloons {
+  bottom: calc(var(--thumb-px) * var(--thumb-bottom) * 1px);
+  transform: translateX(-50%) scale(calc(var(--thumb-px) * var(--thumb-fit)));
+  transform-origin: 50% 100%;
+  cursor: default;
+}
+.thumb-balloons .gift-balloon { pointer-events: none; }
+
+/* ---------- ตั้งเวลาเปิด (S22 — src/ui/components/schedule-picker.js) ----------
+ * สวิตช์ (checkbox role=switch) + chip แบบเทมเพลต + วันที่/เวลาแบบ native (กำหนดเอง) + บรรทัดสรุป */
+.schedule-switch { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; cursor: pointer; }
+.schedule-switch-input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.schedule-switch-track {
+  position: relative; flex: none; width: 46px; height: 28px;
+  background: var(--border); border-radius: 999px; transition: background-color var(--motion-hover) ease;
+}
+.schedule-switch-track::after {
+  content: ""; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px;
+  background: var(--surface); border-radius: 50%; box-shadow: 0 1px 3px rgba(43, 39, 36, .3);
+  transition: transform var(--motion-hover) ease;
+}
+.schedule-switch-input:checked + .schedule-switch-track { background: var(--primary); }
+.schedule-switch-input:checked + .schedule-switch-track::after { transform: translateX(18px); }
+.schedule-switch-input:focus-visible + .schedule-switch-track { outline: 3px solid var(--focus); outline-offset: 2px; }
+.schedule-options { display: grid; gap: 10px; margin-top: 6px; }
+.schedule-options[hidden], .schedule-custom[hidden], .schedule-summary[hidden], .schedule-chip[hidden] { display: none; }
+.schedule-custom { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.schedule-input {
+  width: 100%; min-height: 44px; min-width: 0;
+  font: inherit; color: var(--text); background: var(--bg);
+  border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 10px;
+}
+.schedule-input:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 3px rgba(47, 111, 219, .18); }
+.schedule-summary { margin: 0; font-weight: 600; }
+.schedule-error { margin: 0; }
+
+/* แถบตัวอย่าง: ปุ่ม "ข้ามเวลา" (S22) — จอแคบซ่อนป้าย "ตัวอย่างฝั่งผู้รับ" แบบที่ screen reader ยังอ่าน */
+.preview-bar-skip {
+  display: inline-flex; align-items: center;
+  min-height: 44px; padding: 0 14px;
+  font: inherit; font-weight: 600; color: #fff;
+  background: rgba(255, 255, 255, .18); border: 0; border-radius: 999px; cursor: pointer;
+}
+.preview-bar-skip:hover { background: rgba(255, 255, 255, .28); }
+@media (max-width: 399px) {
+  .preview-bar:has(.preview-bar-skip) .preview-bar-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+}
+
+/* หน้ารายการ: ป้าย "รอเวลาเปิด" (S22) */
+.gift-scheduled {
+  display: inline-block; margin-left: 6px; padding: 1px 8px; vertical-align: middle;
+  font-size: .75rem; font-weight: 600; color: var(--primary); background: var(--primary-soft); border-radius: 999px;
+}
+
+/* ---------- แถบเว็บเวอร์ชันใหม่ (D1 — แสดงเมื่อ FEATURES.cloud = true) ---------- */
+
+.update-banner { position: sticky; top: 0; z-index: 30; }
+.update-banner-btn {
+  display: block; width: 100%; min-height: 44px; padding: 10px var(--gutter);
+  border: 0; background: var(--text); color: #fff;
+  font: inherit; font-weight: 600; text-align: center; cursor: pointer;
+}
+.update-banner-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+
+/* ---------- บัญชี (D3 — src/ui/components/account.js) ---------- */
+.account-bar { display: grid; justify-items: end; gap: 6px; margin: -8px 0 8px; }
+.account-wrap { position: relative; }
+.account-name { max-width: 14em; overflow-wrap: anywhere; color: var(--text); }
+.account-menu {
+  position: absolute; right: 0; top: calc(100% + 4px); z-index: 5;
+  min-width: 10em; padding: 6px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow);
+}
+.account-menu[hidden] { display: none; }
+.account-menu .btn { width: 100%; }
+.account-error { margin: 0; justify-self: stretch; }
+
+/* แผ่น <dialog> ทั่วไป: มือถือชิดล่าง / จอกว้างกลางจอ (รูปแบบเดียวกับ .flower-dialog) */
+.app-sheet {
+  width: 100%; max-width: 480px;
+  margin: auto auto 0; padding: 0;
+  color: var(--text); background: var(--bg);
+  border: 1px solid var(--border); border-radius: var(--radius) var(--radius) 0 0;
+  box-shadow: var(--shadow);
+}
+.app-sheet::backdrop { background: rgba(43, 39, 36, .45); }
+.app-sheet-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.app-sheet-head h2 { margin: 0; font-size: 1.2rem; min-width: 0; }
+.app-sheet-body { display: grid; gap: 14px; padding: 16px 16px calc(20px + env(safe-area-inset-bottom)); }
+.signin-text { margin: 0; line-height: 1.6; }
+.signin-google { width: 100%; }
+@media (min-width: 768px) {
+  .app-sheet { margin: auto; border-radius: var(--radius); }
+}
+
+/* แถบนำของขวัญในเครื่องขึ้นบัญชี */
+.import-banner {
+  display: grid; gap: 10px; margin: 0 0 16px; padding: 14px 16px;
+  background: var(--primary-soft); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.import-text, .import-status, .import-stopped { margin: 0; }
+.import-status { font-weight: 600; }
+.import-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.import-actions[hidden] { display: none; }
+.import-failed { display: grid; gap: 6px; justify-items: start; }
+.import-failed[hidden] { display: none; }
+.import-failed-title { margin: 0; font-weight: 600; }
+.import-failed-list { margin: 0; padding-left: 1.2em; }
+.import-remove-wrap { margin: 16px 0 0; text-align: center; }
+.link-button {
+  min-height: 44px; padding: 0 8px;
+  font: inherit; font-size: .9rem; color: var(--muted);
+  background: none; border: 0; text-decoration: underline; cursor: pointer;
+}
+.link-button:disabled { cursor: default; opacity: .6; }
+.gift-imported {
+  display: inline-block; margin-left: 6px; padding: 0 8px;
+  font-size: .8rem; color: var(--muted);
+  border: 1px solid var(--border); border-radius: 999px;
+}
+
+/* ---------- ลิงก์ลับ (D4 — components/share-sheet.js, views/receive.js) ---------- */
+
+/* การ์ดหน้ารายการ: ปุ่มส่งลิงก์ + ป้ายสถานะ + 💌 */
+.gift-actions { flex-wrap: wrap; }
+@media (max-width: 639px) {
+  .gift-actions .gift-share { flex: 1 0 100%; } /* มือถือ: ปุ่มส่งลิงก์แถวของตัวเอง ปุ่มเดิม 3 ปุ่มอยู่แถวล่างเหมือนเดิม */
+}
+.gift-shared, .gift-opened {
+  display: inline-block; margin-left: 6px; padding: 1px 8px; vertical-align: middle;
+  font-size: .75rem; font-weight: 600; border-radius: 999px;
+}
+.gift-shared { color: var(--primary); background: var(--primary-soft); }
+.gift-opened { color: #1f6b45; background: #e3f3ea; } /* เขียว = ถึงมือผู้รับแล้ว (contrast 5.9:1) */
+.gift-replies {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 44px; margin-left: 4px; padding: 0 10px; vertical-align: middle;
+  font: inherit; font-size: .875rem; font-weight: 600; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 999px; cursor: pointer;
+}
+.gift-replies:hover { background: var(--primary-soft); }
+
+/* แถบตัวอย่าง: ปุ่ม "ส่งลิงก์ให้ผู้รับ" — จอแคบซ่อนป้าย "ตัวอย่างฝั่งผู้รับ" แบบที่ screen reader ยังอ่าน (เหมือนปุ่มข้ามเวลา) */
+.preview-bar-share {
+  display: inline-flex; align-items: center;
+  min-height: 44px; padding: 0 14px;
+  font: inherit; font-weight: 600; color: var(--primary-ink);
+  background: var(--primary); border: 0; border-radius: 999px; cursor: pointer;
+}
+.preview-bar-share:hover { background: #b34a34; }
+@media (max-width: 559px) {
+  .preview-bar:has(.preview-bar-share) .preview-bar-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+}
+@media (max-width: 359px) {
+  .preview-bar:has(.preview-bar-share) { gap: 4px; padding-left: 4px; }
+  .preview-bar:has(.preview-bar-share) .preview-bar-skip,
+  .preview-bar:has(.preview-bar-share) .preview-bar-share,
+  .preview-bar:has(.preview-bar-share) .preview-bar-back { padding: 0 10px; }
+}
+
+/* แผ่นส่งลิงก์ */
+.share-link {
+  width: 100%; min-height: 44px; padding: 8px 10px;
+  font: inherit; font-size: .875rem; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+.share-link:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 3px rgba(47, 111, 219, .18); }
+.share-actions, .share-manage { display: flex; flex-wrap: wrap; gap: 8px; }
+.share-actions .btn { flex: 1 1 8em; }
+.share-manage { justify-content: space-between; padding-top: 4px; border-top: 1px solid var(--border); }
+.share-expires, .share-opened, .share-keep, .share-status, .share-elsewhere { margin: 0; line-height: 1.6; }
+.share-expires { font-weight: 600; }
+.share-opened { color: #1f6b45; font-weight: 600; }
+
+/* แผ่นรายการคำตอบขอบคุณ */
+.replies-sheet .app-sheet-body { max-height: 70vh; max-height: 70dvh; overflow-y: auto; }
+.replies-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.replies-item {
+  display: grid; gap: 4px; padding: 12px 14px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+}
+.replies-reaction, .replies-text, .replies-time { margin: 0; }
+.replies-reaction { font-weight: 600; }
+.replies-text { white-space: pre-wrap; line-height: 1.6; }
+
+/* หน้าแก้ไข: แถบ "ส่งลิงก์แล้ว ผู้รับจะเห็นการแก้ไขนี้ทันที" */
+.form-notice {
+  margin: 0 0 4px; padding: 10px 14px;
+  font-weight: 600; color: var(--primary);
+  background: var(--primary-soft); border-radius: var(--radius-sm);
+}
+.schedule-picker:disabled { opacity: .7; }
+
+/* หน้าผู้รับ: ลิงก์เปิดไม่ได้ / เชื่อมต่อไม่ได้ (ไม่มี topbar — body.is-view) */
+.receive-panel {
+  display: grid; justify-items: center; gap: 16px;
+  max-width: 420px; margin: 18vh var(--gutter) 0; margin-inline: auto;
+  text-align: center;
+}
+.receive-panel-title { margin: 0; font-size: 1.2rem; line-height: 1.6; text-wrap: balance; }
+@media (max-width: 459px) {
+  .receive-panel { margin-left: 16px; margin-right: 16px; }
+}

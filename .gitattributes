@@ -1,0 +1,2 @@
+# ไฟล์ vendored ต้องเหมือนต้นฉบับทุก byte (sha256 ใน vendor/*/README.md) — ห้าม git แปลงท้ายบรรทัด
+vendor/**/*.mjs -text

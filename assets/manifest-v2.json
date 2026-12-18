@@ -1,0 +1,1236 @@
+{
+  "set": "giftmicrosite-assets-v2",
+  "note": "นำเข้าจาก v2-batch1–4 + v2-batch4-fix (ไฟล์ fix แทนไฟล์ชื่อเดียวกันใน batch4 — sha256 ตาม manifest ของ fix) — ไม่รวม pattern, preview, QA / S19: จดหมายเทศกาล 3 ไฟล์แทนด้วย v2-letter-fix (sha256 ตรวจเต็มจากไฟล์)",
+  "files": [
+    {
+      "path": "assets/cakes/cake-chocolate.webp",
+      "source": "v2-batch1/cakes/cake-chocolate.webp",
+      "kind": "cake",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        205,
+        300,
+        915,
+        1340
+      ],
+      "bytes": 99462,
+      "sha256": "843e9cd94d26325a4bbb6354237f021d7099788cfcdc29383ccb439d8e4ef4ea",
+      "top_y": 576,
+      "top_x_range": [
+        330,
+        791
+      ]
+    },
+    {
+      "path": "assets/cakes/cake-matcha.webp",
+      "source": "v2-batch1/cakes/cake-matcha.webp",
+      "kind": "cake",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        207,
+        300,
+        912,
+        1340
+      ],
+      "bytes": 103778,
+      "sha256": "d175e971439b216c7bdb594bb368c175a21487c9aefb1cada86473c24f64f77a",
+      "top_y": 496,
+      "top_x_range": [
+        347,
+        771
+      ]
+    },
+    {
+      "path": "assets/cakes/cake-rainbow.webp",
+      "source": "v2-batch1/cakes/cake-rainbow.webp",
+      "kind": "cake",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        184,
+        300,
+        935,
+        1340
+      ],
+      "bytes": 123662,
+      "sha256": "828112c061903808121699019ad1e22f90cb529d0ad145a640e1a9d132c2ae54",
+      "top_y": 497,
+      "top_x_range": [
+        306,
+        796
+      ]
+    },
+    {
+      "path": "assets/cakes/cake-strawberry.webp",
+      "source": "v2-batch1/cakes/cake-strawberry.webp",
+      "kind": "cake",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        206,
+        317,
+        913,
+        1340
+      ],
+      "bytes": 103430,
+      "sha256": "60ace9d634b1a07b34f4366961692cb3f6f65753448a1f6c13b4053fb797de4b",
+      "top_y": 522,
+      "top_x_range": [
+        349,
+        772
+      ]
+    },
+    {
+      "path": "assets/cakes/cake-thai-tea.webp",
+      "source": "v2-batch1/cakes/cake-thai-tea.webp",
+      "kind": "cake",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        184,
+        300,
+        936,
+        1340
+      ],
+      "bytes": 109732,
+      "sha256": "5c2503981e6cf3999ad90361ad41c1ef9cb69d59d137eee924c04d493e4e5844",
+      "top_y": 516,
+      "top_x_range": [
+        337,
+        792
+      ]
+    },
+    {
+      "path": "assets/cakes/candle-blue.webp",
+      "source": "v2-batch1/cakes/candle-blue.webp",
+      "kind": "candle",
+      "canvas": [
+        120,
+        420
+      ],
+      "bbox": [
+        21,
+        30,
+        99,
+        392
+      ],
+      "bytes": 9170,
+      "sha256": "07b8ac407a1b8005ad42fea244927c29eaaa901a4ed112415d914217a98acfb5",
+      "wick_top": [
+        63,
+        30
+      ]
+    },
+    {
+      "path": "assets/cakes/candle-gold.webp",
+      "source": "v2-batch1/cakes/candle-gold.webp",
+      "kind": "candle",
+      "canvas": [
+        120,
+        420
+      ],
+      "bbox": [
+        22,
+        176,
+        93,
+        415
+      ],
+      "bytes": 7920,
+      "sha256": "5693f3fdfe46436eba281266fe10b93c92df9000b6e355819ff3ea13d7579f07",
+      "wick_top": [
+        57,
+        176
+      ]
+    },
+    {
+      "path": "assets/cakes/candle-pink.webp",
+      "source": "v2-batch1/cakes/candle-pink.webp",
+      "kind": "candle",
+      "canvas": [
+        120,
+        420
+      ],
+      "bbox": [
+        20,
+        136,
+        100,
+        412
+      ],
+      "bytes": 8670,
+      "sha256": "cdae37ee1248316c033aa7bb33e137d4951bc2575f5aa9ae10aa7a3b35595ac1",
+      "wick_top": [
+        61,
+        136
+      ]
+    },
+    {
+      "path": "assets/cakes/flame.webp",
+      "source": "v2-batch1/cakes/flame.webp",
+      "kind": "flame",
+      "canvas": [
+        120,
+        200
+      ],
+      "bbox": [
+        18,
+        50,
+        101,
+        180
+      ],
+      "bytes": 4552,
+      "sha256": "31ec3ed4ad0a8dbff888b6d01385bd83979dd8ae20ed88f7b4d9725785857dd6"
+    },
+    {
+      "path": "assets/cakes/smoke.webp",
+      "source": "v2-batch1/cakes/smoke.webp",
+      "kind": "smoke",
+      "canvas": [
+        200,
+        300
+      ],
+      "bbox": [
+        26,
+        52,
+        161,
+        291
+      ],
+      "bytes": 8710,
+      "sha256": "5fa2febc51e9c5fbf1fd536107eff8f2d9426c81e2a08e440512432919c07f51"
+    },
+    {
+      "path": "assets/envelopes/env-newyear-back.webp",
+      "source": "v2-batch3/seasonal/env-newyear-back.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        150,
+        380,
+        1251,
+        941
+      ],
+      "bytes": 4136,
+      "sha256": "1448d8aee467331a80cd335ad4de530f2e1849153c16704ba581b5a0d2c12c65"
+    },
+    {
+      "path": "assets/envelopes/env-newyear-flap-closed.webp",
+      "source": "v2-batch3/seasonal/env-newyear-flap-closed.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        150,
+        380,
+        1251,
+        754
+      ],
+      "bytes": 159876,
+      "sha256": "3b5c1104e5dd54ebe3b79996e84200325ad4ff561c6538254c7313ae738caec2"
+    },
+    {
+      "path": "assets/envelopes/env-newyear-flap-open.webp",
+      "source": "v2-batch3/seasonal/env-newyear-flap-open.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        150,
+        46,
+        1251,
+        381
+      ],
+      "bytes": 10198,
+      "sha256": "628b41e2fa4ec3286141718112ef6c6057845f6496bb7bf88f137917aba60de8"
+    },
+    {
+      "path": "assets/envelopes/env-newyear-front.webp",
+      "source": "v2-batch3/seasonal/env-newyear-front.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        150,
+        384,
+        1251,
+        941
+      ],
+      "bytes": 176076,
+      "sha256": "e40f7db706540865586be4d95b91213ceb91db3e3759f762e87d9193e505735b"
+    },
+    {
+      "path": "assets/envelopes/env-newyear-letter.webp",
+      "source": "v2-letter-fix/env-newyear-letter.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1000,
+        1400
+      ],
+      "bbox": [
+        60,
+        60,
+        941,
+        1341
+      ],
+      "bytes": 42454,
+      "sha256": "6fcccbff27f167ed267594d28435b72084d982323f5f5aaef2ceb1b96e7a529e"
+    },
+    {
+      "path": "assets/envelopes/env-valentine-back.webp",
+      "source": "v2-batch3/seasonal/env-valentine-back.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        150,
+        380,
+        1251,
+        941
+      ],
+      "bytes": 4028,
+      "sha256": "77d3266152a567a5cb75f6395b8ff59bd528b98c1af1578a7de2d41dbefab332"
+    },
+    {
+      "path": "assets/envelopes/env-valentine-flap-closed.webp",
+      "source": "v2-batch3/seasonal/env-valentine-flap-closed.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        150,
+        380,
+        1251,
+        754
+      ],
+      "bytes": 177138,
+      "sha256": "e6f1231abb8e5abb7463da0ef36f4129f8295b36971a830e2beeb66048c8a9ed"
+    },
+    {
+      "path": "assets/envelopes/env-valentine-flap-open.webp",
+      "source": "v2-batch3/seasonal/env-valentine-flap-open.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        150,
+        46,
+        1251,
+        381
+      ],
+      "bytes": 10668,
+      "sha256": "2986cff1ded33a8020d04d979e1aea37dc069344f91225753ccb0259ca2ef699"
+    },
+    {
+      "path": "assets/envelopes/env-valentine-front.webp",
+      "source": "v2-batch3/seasonal/env-valentine-front.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        150,
+        384,
+        1251,
+        941
+      ],
+      "bytes": 189472,
+      "sha256": "35725d7dcd5106609328e5403ec9e1cf6a9ae7d40723336b110e59bb0ad167cb"
+    },
+    {
+      "path": "assets/envelopes/env-valentine-letter.webp",
+      "source": "v2-letter-fix/env-valentine-letter.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1000,
+        1400
+      ],
+      "bbox": [
+        60,
+        60,
+        941,
+        1341
+      ],
+      "bytes": 40630,
+      "sha256": "4270ea311f1cd10d9219d7fb7f47658579c05187157a41d06eec2923ec773f36"
+    },
+    {
+      "path": "assets/envelopes/env-xmas-back.webp",
+      "source": "v2-batch3/seasonal/env-xmas-back.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        150,
+        380,
+        1251,
+        941
+      ],
+      "bytes": 3658,
+      "sha256": "b11a0740d3e4e93efb25f217fc69da4622080b2a1807df019c0dacdfb4add363"
+    },
+    {
+      "path": "assets/envelopes/env-xmas-flap-closed.webp",
+      "source": "v2-batch3/seasonal/env-xmas-flap-closed.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        150,
+        380,
+        1251,
+        754
+      ],
+      "bytes": 192336,
+      "sha256": "f194ef98f311a9919c21861cdcac6c8457af498c6af5950a0d351cf8adf2a8a8"
+    },
+    {
+      "path": "assets/envelopes/env-xmas-flap-open.webp",
+      "source": "v2-batch3/seasonal/env-xmas-flap-open.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        150,
+        46,
+        1251,
+        381
+      ],
+      "bytes": 7400,
+      "sha256": "0af320c1baece992e9c50f3b3eaa660b2a197ab7fd878f06da0a1d16fb86d59a"
+    },
+    {
+      "path": "assets/envelopes/env-xmas-front.webp",
+      "source": "v2-batch3/seasonal/env-xmas-front.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1400,
+        1000
+      ],
+      "bbox": [
+        150,
+        384,
+        1251,
+        941
+      ],
+      "bytes": 160160,
+      "sha256": "0948109570dfb6b7cda121a561ae032d5ae5d171cfafeab9ae9dba4f33f159af"
+    },
+    {
+      "path": "assets/envelopes/env-xmas-letter.webp",
+      "source": "v2-letter-fix/env-xmas-letter.webp",
+      "kind": "envelope-layer",
+      "canvas": [
+        1000,
+        1400
+      ],
+      "bbox": [
+        60,
+        60,
+        941,
+        1341
+      ],
+      "bytes": 41074,
+      "sha256": "c723679b936033d17b40655f6c8c9dc61c5df7f2f1e2e79c9407ed08b827c243"
+    },
+    {
+      "path": "assets/gifts/balloon-blue.webp",
+      "source": "v2-batch2/gifts/balloon-blue.webp",
+      "kind": "balloon",
+      "canvas": [
+        400,
+        1000
+      ],
+      "bbox": [
+        44,
+        223,
+        347,
+        990
+      ],
+      "bytes": 36876,
+      "sha256": "a02395e395acee59514fc6208df9c8d74980319c32b559152be1f767cc568e56",
+      "string_end": [
+        200,
+        989
+      ]
+    },
+    {
+      "path": "assets/gifts/balloon-gold.webp",
+      "source": "v2-batch2/gifts/balloon-gold.webp",
+      "kind": "balloon",
+      "canvas": [
+        400,
+        1000
+      ],
+      "bbox": [
+        50,
+        224,
+        353,
+        990
+      ],
+      "bytes": 36870,
+      "sha256": "912c78a698e4c24d9d4c21f889c8da8aff4c7e1cd7b77875f2f381663a112f3b",
+      "string_end": [
+        200,
+        989
+      ]
+    },
+    {
+      "path": "assets/gifts/balloon-heart.webp",
+      "source": "v2-batch2/gifts/balloon-heart.webp",
+      "kind": "balloon",
+      "canvas": [
+        400,
+        1000
+      ],
+      "bbox": [
+        49,
+        427,
+        351,
+        990
+      ],
+      "bytes": 26384,
+      "sha256": "fcc00748ce05b4031fa02560f21b382f6c73f816331e25bdc732bf48561b2a13",
+      "string_end": [
+        200,
+        989
+      ]
+    },
+    {
+      "path": "assets/gifts/balloon-pink.webp",
+      "source": "v2-batch2/gifts/balloon-pink.webp",
+      "kind": "balloon",
+      "canvas": [
+        400,
+        1000
+      ],
+      "bbox": [
+        46,
+        217,
+        350,
+        990
+      ],
+      "bytes": 36518,
+      "sha256": "aea26a1dd8d5e1bba4b40abb00e2a3f095d2721c8ad7e3e7e50003d62291c2a8",
+      "string_end": [
+        200,
+        989
+      ]
+    },
+    {
+      "path": "assets/gifts/balloon-red.webp",
+      "source": "v2-batch2/gifts/balloon-red.webp",
+      "kind": "balloon",
+      "canvas": [
+        400,
+        1000
+      ],
+      "bbox": [
+        49,
+        224,
+        351,
+        990
+      ],
+      "bytes": 33122,
+      "sha256": "d9f34d0c865547ac2f154ff2fa8fe85cab85cb47645437219644ece56a47137f",
+      "string_end": [
+        200,
+        989
+      ]
+    },
+    {
+      "path": "assets/gifts/bear-brown.webp",
+      "source": "v2-batch2/gifts/bear-brown.webp",
+      "kind": "teddy",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        166,
+        202,
+        953,
+        1354
+      ],
+      "bytes": 120374,
+      "sha256": "fe46cbdeaba85328692546395b1f0b299bbe1990fe365046a22adf63d9540c62"
+    },
+    {
+      "path": "assets/gifts/bear-pink.webp",
+      "source": "v2-batch2/gifts/bear-pink.webp",
+      "kind": "teddy",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        164,
+        203,
+        955,
+        1353
+      ],
+      "bytes": 122742,
+      "sha256": "d737714d53de8feca5ab298977ba3eaee9b49861515cfd1268fcc67360ecf28a"
+    },
+    {
+      "path": "assets/gifts/bear-white.webp",
+      "source": "v2-batch2/gifts/bear-white.webp",
+      "kind": "teddy",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        161,
+        202,
+        959,
+        1354
+      ],
+      "bytes": 130016,
+      "sha256": "f29ca5f9f92e00a55bbab8bac51eba81f2391dc7610e9c83739fa82ce03ec426"
+    },
+    {
+      "path": "assets/gifts/choc-gold.webp",
+      "source": "v2-batch2/gifts/choc-gold.webp",
+      "kind": "chocolate",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        138,
+        202,
+        987,
+        1353
+      ],
+      "bytes": 140516,
+      "sha256": "280e38e71252c8bf4213b1cabe293cc517894102796a6d1c5faa9ad6fd1d52f5"
+    },
+    {
+      "path": "assets/gifts/choc-heart.webp",
+      "source": "v2-batch2/gifts/choc-heart.webp",
+      "kind": "chocolate",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        117,
+        202,
+        1005,
+        1360
+      ],
+      "bytes": 143202,
+      "sha256": "2a292bc61671e30bf8936df00c5295a2c3b0bd8a2a4ac2ff46bb917761eb55b6"
+    },
+    {
+      "path": "assets/gifts/choc-kraft.webp",
+      "source": "v2-batch2/gifts/choc-kraft.webp",
+      "kind": "chocolate",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        107,
+        200,
+        1016,
+        1352
+      ],
+      "bytes": 139254,
+      "sha256": "7e12e3370d65b7c1a64ee62958173e88cfe3ca2c3dbabf80bf5a78e5c4ca0caf"
+    },
+    {
+      "path": "assets/products/newyear-gold.webp",
+      "source": "v2-batch3/seasonal/newyear-gold.webp",
+      "kind": "bouquet",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        41,
+        44,
+        1079,
+        1369
+      ],
+      "bytes": 223594,
+      "sha256": "acacff51ea1ee505badf8f07445d35738c5fe57ae71aa67ec5d8e52b7fa2e0ea"
+    },
+    {
+      "path": "assets/products/valentine-heart.webp",
+      "source": "v2-batch3/seasonal/valentine-heart.webp",
+      "kind": "bouquet",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        40,
+        69,
+        1080,
+        1370
+      ],
+      "bytes": 211556,
+      "sha256": "1aec25422a19ad12c746ced39b595b71f468e21e7ffcb28c0e2404fcae587ecb"
+    },
+    {
+      "path": "assets/products/xmas-rose.webp",
+      "source": "v2-batch3/seasonal/xmas-rose.webp",
+      "kind": "bouquet",
+      "canvas": [
+        1120,
+        1400
+      ],
+      "bbox": [
+        68,
+        30,
+        1052,
+        1370
+      ],
+      "bytes": 222076,
+      "sha256": "f025f97921122627ead80511e9ad0091b5d084a724cce464ee944653f45f6fab"
+    },
+    {
+      "path": "assets/seals/env-newyear-seal.webp",
+      "source": "v2-batch3/seasonal/env-newyear-seal.webp",
+      "kind": "seal",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        20,
+        21,
+        280,
+        279
+      ],
+      "bytes": 19602,
+      "sha256": "939ed3360d9fe5323c419faab64aeb034815254ecf5c90fb08d02957d73ccffe"
+    },
+    {
+      "path": "assets/seals/env-valentine-seal.webp",
+      "source": "v2-batch3/seasonal/env-valentine-seal.webp",
+      "kind": "seal",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        20,
+        20,
+        280,
+        279
+      ],
+      "bytes": 15836,
+      "sha256": "c35923db45076d441f15c2cd44231f316b493ce2489531f30009228b077bc87c"
+    },
+    {
+      "path": "assets/seals/env-xmas-seal.webp",
+      "source": "v2-batch3/seasonal/env-xmas-seal.webp",
+      "kind": "seal",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        20,
+        21,
+        280,
+        279
+      ],
+      "bytes": 16830,
+      "sha256": "96fbe12ec1735bdad0456b986148cbe417e23e8c333e07b2c6b6b5825ddf9045"
+    },
+    {
+      "path": "assets/stickers/sticker-bear.webp",
+      "source": "v2-batch4/stickers/sticker-bear.webp",
+      "kind": "sticker",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        29,
+        23,
+        270,
+        277
+      ],
+      "bytes": 22778,
+      "sha256": "ae2c7c747dd355abd80b9f3ba1d5606cbc657f34970c1c1171e23c10bd3f92bb"
+    },
+    {
+      "path": "assets/stickers/sticker-bunny.webp",
+      "source": "v2-batch4/stickers/sticker-bunny.webp",
+      "kind": "sticker",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        57,
+        23,
+        243,
+        277
+      ],
+      "bytes": 20350,
+      "sha256": "aca9d70d6a5878ed47257e985c60911bd44dd02e4dc5b0978149ef2070a13887"
+    },
+    {
+      "path": "assets/stickers/sticker-cat.webp",
+      "source": "v2-batch4/stickers/sticker-cat.webp",
+      "kind": "sticker",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        23,
+        23,
+        276,
+        277
+      ],
+      "bytes": 24144,
+      "sha256": "c559eb4ed93d0b0e8a010adb42d448f8b95dd5a9660728a97f02a628cb5f1856"
+    },
+    {
+      "path": "assets/stickers/sticker-cloud-smile.webp",
+      "source": "v2-batch4/stickers/sticker-cloud-smile.webp",
+      "kind": "sticker",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        23,
+        65,
+        277,
+        234
+      ],
+      "bytes": 13250,
+      "sha256": "0e5a69082ce3958bf44f8a44d317666ef6ac91db9e482b692bbb2a81e38ebbf2"
+    },
+    {
+      "path": "assets/stickers/sticker-confetti.webp",
+      "source": "v2-batch4/stickers/sticker-confetti.webp",
+      "kind": "sticker",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        23,
+        54,
+        277,
+        245
+      ],
+      "bytes": 27496,
+      "sha256": "3f625e989926194c638574322edad6b2b351fe91d0baa87c345988473e1ca80c"
+    },
+    {
+      "path": "assets/stickers/sticker-crown.webp",
+      "source": "v2-batch4/stickers/sticker-crown.webp",
+      "kind": "sticker",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        23,
+        44,
+        277,
+        255
+      ],
+      "bytes": 19698,
+      "sha256": "42abf6f15859b90a7b447a5d916f1c08a6642738ff3ae0f2a2e105d7d65d4bf8"
+    },
+    {
+      "path": "assets/stickers/sticker-duck.webp",
+      "source": "v2-batch4/stickers/sticker-duck.webp",
+      "kind": "sticker",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        32,
+        23,
+        267,
+        277
+      ],
+      "bytes": 19148,
+      "sha256": "37cdbda9bfe90211e8e67d98654a2bd5017cc5dbf5ce3c8cc3f8efa6de44d19f"
+    },
+    {
+      "path": "assets/stickers/sticker-firework.webp",
+      "source": "v2-batch4-fix/stickers/sticker-firework.webp",
+      "kind": "sticker",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        23,
+        23,
+        277,
+        276
+      ],
+      "bytes": 30064,
+      "sha256": "2a1899287e4f8bd1756220dbf476042f0aab47d9f8a7c776fa536397d0f262c6"
+    },
+    {
+      "path": "assets/stickers/sticker-gift-box.webp",
+      "source": "v2-batch4/stickers/sticker-gift-box.webp",
+      "kind": "sticker",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        23,
+        31,
+        277,
+        269
+      ],
+      "bytes": 20370,
+      "sha256": "e6f8e55027aa0aa85e20ba1c2eecd6cb6d4a91ce682669814218ad41839dcb65"
+    },
+    {
+      "path": "assets/stickers/sticker-heart-balloon.webp",
+      "source": "v2-batch4/stickers/sticker-heart-balloon.webp",
+      "kind": "sticker",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        53,
+        23,
+        247,
+        277
+      ],
+      "bytes": 12500,
+      "sha256": "e7bd6668bc2c8abc7c01ec93078f46fb8319f9856c7f02c85482f9dc6236dd06"
+    },
+    {
+      "path": "assets/stickers/sticker-heart-pink.webp",
+      "source": "v2-batch4/stickers/sticker-heart-pink.webp",
+      "kind": "sticker",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        23,
+        42,
+        277,
+        257
+      ],
+      "bytes": 13784,
+      "sha256": "6de9c3c2797861e568ea7d94bb30551538807270d26d2aac766f6ef5e6106475"
+    },
+    {
+      "path": "assets/stickers/sticker-heart-red.webp",
+      "source": "v2-batch4/stickers/sticker-heart-red.webp",
+      "kind": "sticker",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        23,
+        41,
+        277,
+        258
+      ],
+      "bytes": 13666,
+      "sha256": "d5d4f24374b08519bed0ff38faf242daa29ed6c644caae33bd373ef7e85679f5"
+    },
+    {
+      "path": "assets/stickers/sticker-lantern.webp",
+      "source": "v2-batch4/stickers/sticker-lantern.webp",
+      "kind": "sticker",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        36,
+        23,
+        264,
+        277
+      ],
+      "bytes": 17424,
+      "sha256": "4b348bb95534e3091023998814d01a78370845a53d4527a71a6e7da331b52823"
+    },
+    {
+      "path": "assets/stickers/sticker-love-letter.webp",
+      "source": "v2-batch4-fix/stickers/sticker-love-letter.webp",
+      "kind": "sticker",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        23,
+        62,
+        277,
+        237
+      ],
+      "bytes": 15550,
+      "sha256": "c183a485d080064ebfb245d9189ff9042b6a35d8dd8f24746481f3d5872c0b5b"
+    },
+    {
+      "path": "assets/stickers/sticker-party-popper.webp",
+      "source": "v2-batch4/stickers/sticker-party-popper.webp",
+      "kind": "sticker",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        23,
+        31,
+        277,
+        269
+      ],
+      "bytes": 28412,
+      "sha256": "3d51ed00527b5d8fd7dcc712366624eb7f5f9e16352a2d8f6d2c0ec6271181ee"
+    },
+    {
+      "path": "assets/stickers/sticker-puppy.webp",
+      "source": "v2-batch4/stickers/sticker-puppy.webp",
+      "kind": "sticker",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        23,
+        42,
+        277,
+        258
+      ],
+      "bytes": 19656,
+      "sha256": "53e611df040b04a73e24fe313892f59cd93ebe36875229d980ba703d91404b57"
+    },
+    {
+      "path": "assets/stickers/sticker-rose.webp",
+      "source": "v2-batch4/stickers/sticker-rose.webp",
+      "kind": "sticker",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        41,
+        23,
+        258,
+        277
+      ],
+      "bytes": 19116,
+      "sha256": "d5dc05e8ff703a60dddffb796e49af9e604e0c7a1f06670d9cf236baeec238f6"
+    },
+    {
+      "path": "assets/stickers/sticker-santa-hat.webp",
+      "source": "v2-batch4-fix/stickers/sticker-santa-hat.webp",
+      "kind": "sticker",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        23,
+        61,
+        277,
+        239
+      ],
+      "bytes": 15158,
+      "sha256": "8bd7b445cc38151e0840b493da65add9fdf6089f6e592d5636e56483fdef9827"
+    },
+    {
+      "path": "assets/stickers/sticker-snowman.webp",
+      "source": "v2-batch4-fix/stickers/sticker-snowman.webp",
+      "kind": "sticker",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        65,
+        23,
+        234,
+        277
+      ],
+      "bytes": 19398,
+      "sha256": "3604baae4adb10ab684a8b673ee6a9782f6298a16addd41f50a92733f4971817"
+    },
+    {
+      "path": "assets/stickers/sticker-star-gold.webp",
+      "source": "v2-batch4/stickers/sticker-star-gold.webp",
+      "kind": "sticker",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        23,
+        33,
+        277,
+        267
+      ],
+      "bytes": 16490,
+      "sha256": "4ad08571c83f809db90f616410b324e5c02f7d96b8b98377e30ecc976ae59259"
+    },
+    {
+      "path": "assets/stickers/sticker-trophy.webp",
+      "source": "v2-batch4/stickers/sticker-trophy.webp",
+      "kind": "sticker",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        23,
+        38,
+        277,
+        261
+      ],
+      "bytes": 21260,
+      "sha256": "df820f35e73aaa64ca6fa1347849aa9d734b845749e235eeafcd47b24467cd6c"
+    },
+    {
+      "path": "assets/stickers/sticker-two-hearts.webp",
+      "source": "v2-batch4-fix/stickers/sticker-two-hearts.webp",
+      "kind": "sticker",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        23,
+        55,
+        277,
+        244
+      ],
+      "bytes": 13878,
+      "sha256": "df26d038717b1ea2384def82880b4dd82c838ca1f5309d20fac9995bfd4fe4e0"
+    },
+    {
+      "path": "assets/stickers/sticker-water-splash.webp",
+      "source": "v2-batch4/stickers/sticker-water-splash.webp",
+      "kind": "sticker",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        23,
+        50,
+        277,
+        250
+      ],
+      "bytes": 25436,
+      "sha256": "286d846b4fadc17a167c773ee4d63661096efe9c7d7e24fd5fc3ebbd795dcbf7"
+    },
+    {
+      "path": "assets/stickers/sticker-xmas-tree.webp",
+      "source": "v2-batch4-fix/stickers/sticker-xmas-tree.webp",
+      "kind": "sticker",
+      "canvas": [
+        300,
+        300
+      ],
+      "bbox": [
+        62,
+        23,
+        237,
+        277
+      ],
+      "bytes": 22170,
+      "sha256": "2b8eb2360b457e5e41e39962b00260055d8ceb9c2be7626cb87787d586c82717"
+    },
+    {
+      "path": "assets/stickers/tape-gold-kraft.webp",
+      "source": "v2-batch4/stickers/tape-gold-kraft.webp",
+      "kind": "tape",
+      "canvas": [
+        400,
+        120
+      ],
+      "bbox": [
+        5,
+        23,
+        395,
+        96
+      ],
+      "bytes": 8792,
+      "sha256": "93328270508d4dc8e5d7023161d310c7313e3b2c978bbd6ed98c824f4c710cb8"
+    },
+    {
+      "path": "assets/stickers/tape-mint-stripes.webp",
+      "source": "v2-batch4-fix/stickers/tape-mint-stripes.webp",
+      "kind": "tape",
+      "canvas": [
+        400,
+        120
+      ],
+      "bbox": [
+        10,
+        25,
+        390,
+        95
+      ],
+      "bytes": 6522,
+      "sha256": "73cf6ddec457098aeffc94d9dd917986efa321a4848be2806e4e9156beec021d"
+    },
+    {
+      "path": "assets/stickers/tape-pink-dots.webp",
+      "source": "v2-batch4/stickers/tape-pink-dots.webp",
+      "kind": "tape",
+      "canvas": [
+        400,
+        120
+      ],
+      "bbox": [
+        5,
+        23,
+        395,
+        97
+      ],
+      "bytes": 9194,
+      "sha256": "1e5ab261b884e35531a0acc039819f6895b7c40997016a90b184f5d1a8d35e22"
+    }
+  ]
+}

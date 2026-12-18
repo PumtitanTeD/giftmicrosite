@@ -1,0 +1,345 @@
+/* reader.css — อ่านการ์ดหลายหน้า + ตอบขอบคุณ (หน้าผู้รับ หลังแกะแล้ว)
+ * ควบคุมโดย src/ui/components/card-pager.js และ reply-sheet.js
+ * กฎเดียวกับ unwrap.css: เวลาใช้ var(--motion-*) เท่านั้น / สีใช้ var(--gift-*) เท่านั้น (tests ตรวจทั้งสองไฟล์)
+ */
+
+/* ---------- การ์ดหลายหน้า ---------- */
+/* ทุกหน้าซ้อนในช่อง grid เดียวกัน → การ์ดสูงเท่าหน้าที่สูงที่สุดเสมอ (ไม่กระโดดตอนเปลี่ยนหน้า) */
+.gift-pages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden; overflow: clip; /* หน้าที่เลื่อนเข้า-ออกต้องไม่ล้นการ์ด */
+  touch-action: pan-y;              /* ปัดซ้าย-ขวาเป็นของตัวเปลี่ยนหน้า / เลื่อนจอแนวตั้งยังทำงาน */
+}
+.gift-page {
+  grid-area: 1 / 1;
+  display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 22px; /* ข้อความ → คำใบ้ (หน้า 1) / ลายเซ็น (หน้าสุดท้าย) */
+  min-width: 0;
+  visibility: hidden;
+}
+.gift-page:focus { outline: none; } /* รับ focus จากโค้ดตอนเปลี่ยนหน้า ไม่ใช่ปุ่ม */
+.gift-page.is-current,
+.gift-page.is-leaving { visibility: visible; }
+
+.gift-page.is-entering[data-dir="next"] { animation: gift-page-in-next var(--motion-page-turn) ease-out both; }
+.gift-page.is-entering[data-dir="prev"] { animation: gift-page-in-prev var(--motion-page-turn) ease-out both; }
+.gift-page.is-leaving[data-dir="next"] { animation: gift-page-out-next var(--motion-page-turn) ease-in forwards; }
+.gift-page.is-leaving[data-dir="prev"] { animation: gift-page-out-prev var(--motion-page-turn) ease-in forwards; }
+
+@keyframes gift-page-in-next { from { transform: translateX(32px); opacity: 0; } }
+@keyframes gift-page-in-prev { from { transform: translateX(-32px); opacity: 0; } }
+@keyframes gift-page-out-next { to { transform: translateX(-32px); opacity: 0; } }
+@keyframes gift-page-out-prev { to { transform: translateX(32px); opacity: 0; } }
+
+.gift-page-hint.is-gone { visibility: hidden; }
+.gift-page-hint {
+  margin: -8px 0 0;
+  font-size: .875rem;
+  text-align: center;
+  color: var(--gift-muted);
+}
+
+.gift-pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.gift-page-btn {
+  display: grid; place-items: center;
+  width: 44px; height: 44px; flex: none;
+  font: inherit; font-size: 1.5rem; line-height: 1;
+  color: var(--gift-text);
+  background: transparent;
+  border: 1px solid var(--gift-muted);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.gift-page-btn[aria-disabled="true"] { opacity: .35; cursor: default; }
+.gift-page-indicator { display: grid; justify-items: center; gap: 4px; min-width: 0; }
+.gift-page-dots { display: flex; gap: 8px; }
+.gift-page-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--gift-muted);
+  opacity: .4;
+}
+.gift-page-dot.is-current { background: var(--gift-accent); opacity: 1; }
+.gift-page-pos { font-size: .8125rem; color: var(--gift-muted); font-variant-numeric: tabular-nums; }
+
+/* ---------- ตอบขอบคุณ ---------- */
+
+.gift-reply { width: 100%; max-width: 480px; display: grid; justify-items: center; }
+.gift-reply-btn {
+  display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px;
+  min-height: 48px; padding: 6px 20px;
+  font: inherit; font-weight: 600;
+  color: var(--gift-text);
+  background: var(--gift-surface);
+  border: 2px solid var(--gift-accent);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.gift-reply-soon {
+  padding: 2px 10px;
+  font-size: .75rem; font-weight: 600;
+  color: var(--gift-text);
+  background: color-mix(in srgb, var(--gift-accent) 18%, transparent);
+  border-radius: 999px;
+}
+
+/* sheet: <dialog> modal — มือถือชิดล่าง / จอกว้างอยู่กลางจอ
+ * อยู่ใน .gift-view ใน DOM จึงได้ตัวแปร --gift-* ของธีมแม้จะแสดงใน top layer */
+.reply-sheet {
+  width: 100%; max-width: 480px;
+  max-height: 90vh; max-height: 90dvh;
+  margin: auto auto 0;
+  padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  color: var(--gift-text);
+  background: var(--gift-surface);
+  border: var(--gift-card-border);
+  border-radius: var(--gift-radius) var(--gift-radius) 0 0;
+  box-shadow: var(--gift-card-shadow);
+  overflow-wrap: anywhere;
+}
+.reply-sheet[open] { display: grid; gap: 16px; }
+.reply-sheet::backdrop { background: color-mix(in srgb, var(--gift-text) 45%, transparent); }
+.reply-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.reply-title { margin: 0; font-size: 1.25rem; font-weight: var(--gift-name-weight); line-height: 1.35; min-width: 0; }
+.reply-close {
+  flex: none;
+  min-height: 44px; min-width: 44px; padding: 0 14px;
+  font: inherit; font-size: .875rem;
+  color: var(--gift-muted);
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.reply-reactions { display: flex; flex-wrap: wrap; gap: 8px; }
+.reply-chip { position: relative; cursor: pointer; }
+.reply-chip span {
+  display: inline-flex; align-items: center;
+  min-height: 44px; padding: 0 14px;
+  font-size: .9375rem; white-space: nowrap;
+  color: var(--gift-text);
+  background: var(--gift-bg);
+  border: 2px solid transparent;
+  border-radius: 999px;
+}
+.reply-chip input:checked + span { border-color: var(--gift-accent); font-weight: 600; }
+.reply-chip input:focus-visible + span { outline: 3px solid var(--gift-focus); outline-offset: 2px; }
+.reply-field { display: grid; gap: 4px; }
+.reply-text {
+  width: 100%; min-height: 88px; padding: 10px 12px;
+  font: inherit; line-height: 1.6;
+  color: var(--gift-text);
+  background: var(--gift-bg);
+  border: 1px solid var(--gift-muted);
+  border-radius: var(--gift-photo-radius);
+  resize: vertical;
+}
+.reply-text::placeholder { color: var(--gift-muted); }
+.reply-counter { justify-self: end; font-size: .8125rem; color: var(--gift-muted); }
+.reply-note { margin: 0; font-size: .875rem; color: var(--gift-muted); }
+.reply-send {
+  min-height: 48px; padding: 0 20px;
+  font: inherit; font-weight: 600;
+  color: var(--gift-text);
+  background: var(--gift-surface);
+  border: 2px solid var(--gift-accent);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.reply-send[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.reply-sheet :focus-visible { outline-color: var(--gift-focus); }
+
+/* มือถือแนวนอน: ช่อดอกไม้อยู่คอลัมน์ซ้าย (unwrap.css) — ส่วนตอบกลับอยู่ใต้การ์ดในคอลัมน์เดียวกัน */
+@media (orientation: landscape) and (max-height: 500px) {
+  .gift-view.has-bouquet .gift-reply { grid-column: 2; }
+}
+
+@media (min-width: 640px) {
+  .reply-sheet { margin: auto; padding: 24px; border-radius: var(--gift-radius); }
+}
+
+/* reduced motion: เปลี่ยนหน้าทันที (card-pager.js ก็ข้ามการรอ animation) */
+@media (prefers-reduced-motion: reduce) {
+  .gift-page.is-entering,
+  .gift-page.is-leaving { animation: none !important; }
+}
+
+/* ---------- อัลบั้มรูป (S17 — src/ui/components/photo-album.js) ----------
+ * กรอบโพลารอยด์ซ้อนในช่อง grid เดียวกัน: data-pos 0 = บนสุด / 1–2 = ใบด้านหลังที่โผล่ให้เห็น / hidden = ซ่อน
+ * ท่าวางของแต่ละตำแหน่งอยู่ใน --rest (transform อ่านจากตัวแปรนี้) → เปลี่ยนตำแหน่ง = transition / keyframes จบที่ --rest พอดี
+ * เอียงของแต่ละรูป (--tilt) ตั้งจาก JS แบบตายตัวต่อรูป
+ */
+.gift-album { display: grid; justify-items: center; gap: 10px; min-width: 0; }
+.gift-album-stack {
+  display: grid;
+  width: min(76%, 290px);
+  margin: 22px auto 20px; /* เผื่อเทปที่โผล่เหนือกรอบ และใบด้านหลังที่เลื่อนลง */
+  touch-action: pan-y;    /* ปัดซ้าย-ขวาเปลี่ยนรูป / เลื่อนจอแนวตั้งยังทำงาน */
+}
+.gift-polaroid {
+  grid-area: 1 / 1;
+  position: relative;
+  margin: 0;
+  display: grid;
+  padding: 6% 6% 0;
+  background: var(--gift-polaroid);
+  box-shadow: var(--gift-polaroid-shadow);
+  border-radius: 2px;
+  --rest: rotate(var(--tilt));
+  transform: var(--rest);
+  z-index: 3;
+  transition: transform var(--motion-photo-swap) ease, opacity var(--motion-photo-swap) ease, visibility var(--motion-photo-swap);
+}
+.gift-polaroid[data-pos="1"] { --rest: translate(7%, 3.5%) rotate(calc(var(--tilt) * -1 + 4deg)) scale(.97); z-index: 2; }
+.gift-polaroid[data-pos="2"] { --rest: translate(-7%, 6%) rotate(calc(var(--tilt) - 5deg)) scale(.94); z-index: 1; }
+.gift-polaroid[data-pos="hidden"] { --rest: translate(-7%, 6%) scale(.94); z-index: 0; opacity: 0; visibility: hidden; }
+
+.gift-polaroid-photo {
+  display: block; padding: 0; border: 0; margin: 0;
+  background: none; cursor: zoom-in;
+  border-radius: 1px;
+}
+.gift-polaroid-photo:focus-visible { outline: 3px solid var(--gift-focus); outline-offset: 3px; }
+.gift-polaroid-img {
+  display: block; width: 100%; height: auto;
+  aspect-ratio: 4 / 5; object-fit: cover; /* รูปข้างในสัดส่วน 4:5 เสมอ */
+  background: var(--gift-bg);
+}
+/* ขอบล่างหนากว่า: คำบรรยายอยู่ในขอบล่าง (ไม่มีคำบรรยายก็ยังหนาเท่าเดิม) */
+.gift-polaroid-caption {
+  min-height: 3.4em;
+  padding: 8px 2px 10px;
+  font-size: .9375rem; line-height: 1.45;
+  text-align: center;
+  color: var(--gift-polaroid-ink);
+  overflow-wrap: break-word;
+}
+.gift-view-card.is-paper .gift-polaroid-caption { color: var(--letter-ink); } /* บนจดหมายกระดาษ: หมึกเดียวกับข้อความ */
+/* เทปติดมุมบน (ภาพจริง) กว้าง ~38% ของกรอบ อยู่เหนือขอบบนเล็กน้อย เอียงสลับซ้าย-ขวาตามลำดับรูป */
+.gift-polaroid-tape {
+  position: absolute; top: 0; left: 31%;
+  width: 38%; height: auto;
+  transform: translateY(-58%) rotate(-7deg);
+  pointer-events: none;
+  z-index: 1;
+}
+.gift-polaroid[data-side="right"] .gift-polaroid-tape { transform: translateY(-58%) rotate(6deg); }
+
+/* ถัดไป: ใบบนสุดเลื่อนออกด้านข้าง แล้วมุดไปอยู่หลังสุด / ก่อนหน้า: ใบหลังสุดเลื่อนกลับมาบนสุด */
+.gift-polaroid.is-out { visibility: visible; animation: gift-album-out var(--motion-photo-swap) ease-in-out both; }
+.gift-polaroid.is-in { animation: gift-album-in var(--motion-photo-swap) ease-out both; }
+@keyframes gift-album-out {
+  0% { transform: rotate(var(--tilt)); z-index: 4; opacity: 1; }
+  45% { transform: translateX(-62%) rotate(calc(var(--tilt) - 9deg)); z-index: 4; opacity: 1; }
+  55% { z-index: 0; }
+  100% { transform: var(--rest); z-index: 0; }
+}
+@keyframes gift-album-in {
+  0% { transform: translateX(-62%) rotate(calc(var(--tilt) - 9deg)); z-index: 4; opacity: .5; }
+  100% { transform: var(--rest); z-index: 4; opacity: 1; }
+}
+.gift-album-nav { width: min(100%, 300px); }
+
+/* รูปเดียว + คำบรรยาย (S17) */
+.gift-view-figure { margin: 0; display: grid; gap: 8px; }
+.gift-view-figcaption { font-size: .9375rem; line-height: 1.5; text-align: center; color: var(--gift-muted); overflow-wrap: break-word; }
+
+/* dialog ดูรูปใหญ่: เต็มจอ พื้นมืดตามธีม รูปแบบ contain */
+.gift-lightbox {
+  width: 100vw; max-width: 100vw; height: 100vh; height: 100dvh; max-height: 100dvh;
+  margin: 0; padding: 0; border: 0;
+  background: var(--gift-lightbox); color: var(--gift-lightbox-ink);
+}
+.gift-lightbox[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.gift-lightbox::backdrop { background: var(--gift-lightbox); }
+.gift-lightbox-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
+}
+.gift-lightbox-pos { font-variant-numeric: tabular-nums; }
+.gift-lightbox-figure {
+  min-height: 0; min-width: 0;
+  display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px;
+  padding: 0 16px;
+  touch-action: pan-y;
+}
+.gift-lightbox-img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.gift-lightbox-caption { margin: 0; text-align: center; line-height: 1.5; overflow-wrap: anywhere; }
+.gift-lightbox-caption[hidden] { display: none; }
+.gift-lightbox-nav {
+  display: flex; justify-content: center; gap: 24px;
+  padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
+}
+.gift-lightbox-btn,
+.gift-lightbox-close {
+  min-width: 44px; min-height: 44px; padding: 0 16px;
+  font: inherit; color: inherit;
+  background: transparent; border: 1px solid currentColor; border-radius: 999px;
+  cursor: pointer;
+}
+.gift-lightbox-btn { font-size: 1.5rem; line-height: 1; }
+.gift-lightbox-btn:focus-visible,
+.gift-lightbox-close:focus-visible { outline: 3px solid var(--gift-lightbox-ink); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gift-polaroid { transition: none; }
+  .gift-polaroid.is-out, .gift-polaroid.is-in { animation: none; }
+}
+
+/* ---------- สติกเกอร์บนการ์ด (S21 — src/ui/components/card-stickers.js) ----------
+ * ชั้นบนการ์ด ไม่รับ pointer (aria-hidden) / ตำแหน่ง ขนาด มุมเอียง ตั้งจาก JS (core/compose.js placeStickers)
+ * เด้งเข้ามาหลังการ์ดขึ้น: scale .6 → 1 แบบ overshoot ทีละชิ้น (--sticker-i × --motion-sticker-step) */
+.gift-view-card.has-stickers { position: relative; margin-bottom: var(--stickers-room, 0px); } /* จองที่ใต้การ์ดให้สติกเกอร์ที่ยื่นลงมา — ปุ่มใต้การ์ดเลื่อนลงพ้น */
+.gift-stickers { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.gift-stickers.is-waiting { visibility: hidden; }
+.gift-sticker {
+  position: absolute; left: 0; top: 0; width: 0; height: auto; max-width: none;
+  rotate: var(--sticker-angle, 0deg);
+}
+.gift-sticker.is-unplaced, .gift-sticker[hidden] { display: none; }
+.gift-stickers.is-popping .gift-sticker {
+  animation: gift-sticker-pop var(--motion-sticker-pop) cubic-bezier(.34, 1.56, .64, 1) calc(var(--sticker-i) * var(--motion-sticker-step)) both;
+}
+@keyframes gift-sticker-pop {
+  from { scale: .6; opacity: 0; }
+  50% { opacity: 1; }
+  to { scale: 1; opacity: 1; }
+}
+
+/* ---------- ลายเซ็นมือ (S21 — src/ui/components/signature-mark.js) ----------
+ * เหนือบรรทัด "— {from}" ชิดขวา / สี = --gift-text ของการ์ด (จดหมายกระดาษ = หมึกของซอง, อะคริลิก = ตัวอักษรแบบสลัก)
+ * เขียนลายเซ็น: เส้นละ path (pathLength 1) — stroke-dashoffset 1 → 0 ตามลำดับเส้น รวม --motion-signature */
+.gift-signature { display: block; max-width: 100%; height: auto; margin: 0 0 2px auto; color: var(--gift-text); overflow: visible; }
+.gift-signature path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.gift-signature.is-waiting path { stroke-dashoffset: 1; }
+.gift-signature.is-waiting path.is-dot { opacity: 0; }
+.gift-signature.is-writing path {
+  animation: gift-sign calc(var(--motion-signature) * var(--sig-share)) linear calc(var(--motion-signature) * var(--sig-start)) both;
+}
+.gift-signature.is-writing path.is-dot {
+  animation: gift-sign-dot var(--motion-signature) linear calc(var(--motion-signature) * var(--sig-start)) both;
+}
+@keyframes gift-sign { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes gift-sign-dot { from { opacity: 0; } 1%, to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .gift-stickers .gift-sticker,
+  .gift-signature path { animation: none !important; }
+  .gift-stickers.is-waiting { visibility: visible; }
+  .gift-signature.is-waiting path { stroke-dashoffset: 0; opacity: 1; }
+}
+
+/* ตอบขอบคุณส่งแล้ว (D4 — หน้าผู้รับจากลิงก์ลับ) / error ใน sheet */
+.gift-reply-status { display: grid; justify-items: center; gap: 2px; margin-top: 8px; text-align: center; }
+.gift-reply-status[hidden] { display: none; }
+.gift-reply-sent { margin: 0; font-weight: 600; color: var(--gift-text); }
+.gift-reply-left { margin: 0; font-size: .875rem; color: var(--gift-muted); }
+.reply-error { margin: 0 0 12px; }
+
+/* ท้ายหน้าหลังแกะ: "อยากส่งของขวัญแบบนี้บ้างไหม" + "สร้างของขวัญ" */
+.receive-footer { display: grid; justify-items: center; gap: 8px; width: 100%; max-width: 480px; margin-top: 8px; text-align: center; }
+.receive-footer-text { margin: 0; font-size: .875rem; color: var(--gift-muted); }
+@media (orientation: landscape) and (max-height: 500px) {
+  .gift-view.has-bouquet .receive-footer { grid-column: 1 / -1; }
+}

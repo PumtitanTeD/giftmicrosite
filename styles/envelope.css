@@ -1,0 +1,189 @@
+/* envelope.css — ซองจดหมาย (ตัวเลือกในหน้าสร้าง + เปิดซองในหน้าผู้รับ) และการ์ดแบบจดหมาย
+ * ประกอบโดย src/ui/components/envelope.js — พิกัดทั้งหมดมาจาก --env-* ที่ JS คำนวณจาก asset-geometry.js
+ * กฎเดียวกับ unwrap.css: เวลาใช้ var(--motion-*) เท่านั้น / สีใช้ token เท่านั้น (tests ตรวจ)
+ * animate เฉพาะ transform / opacity
+ */
+
+/* ---------- ตัวซอง: ทุกชั้นซ้อนเต็มกรอบ ---------- */
+.env-art {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--env-ratio);
+  perspective: 900px; /* ฝาพับแบบ 3 มิติ */
+}
+.env-layer {
+  position: absolute; left: 0; top: 0;
+  display: block;
+  width: 100%; height: 100%;
+}
+.env-back { z-index: 1; }
+/* ฝาเปิด: ตอนพักซ่อนแบบไม่หมุน (หมุน 90° ค้างไว้ทำให้กรอบที่ฉายด้วย perspective ล้นซอง) — animation กำหนดมุมเอง */
+.env-flap-open {
+  z-index: 2;
+  transform-origin: 50% var(--env-hinge-y);
+  visibility: hidden;
+  backface-visibility: hidden;
+}
+.env-btn.is-opening .env-flap-open { visibility: visible; }
+/* จดหมาย: ตัดส่วนที่ต่ำกว่าก้นซอง (ไม่โผล่ใต้ซอง) */
+.env-clip {
+  position: absolute; left: 0; right: 0; top: 0;
+  z-index: 3;
+  height: var(--env-clip-h);
+  overflow: hidden;
+}
+.env-sheet {
+  left: var(--env-letter-x); top: var(--env-letter-y);
+  width: var(--env-letter-w); height: auto;
+}
+.env-front { z-index: 4; }
+.env-flap-closed {
+  z-index: 5;
+  transform-origin: 50% var(--env-hinge-y);
+  backface-visibility: hidden;
+}
+.env-seal {
+  z-index: 6;
+  left: var(--env-seal-x); top: var(--env-seal-y);
+  width: var(--env-seal-w); height: auto;
+}
+
+/* ---------- ตัวเลือก (หน้าสร้าง) ---------- */
+.envelope-preview { display: grid; place-items: center; padding: 10px 6px; background: var(--bg); }
+.envelope-preview .env-art { perspective: none; }
+.packaging-field { display: grid; gap: 14px; }
+.packaging-picker .choice-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.packaging-picker .theme-preview { height: auto; aspect-ratio: 7 / 5; }
+.choice-section + .choice-section { margin-top: 12px; }
+.choice-section-title { margin: 0 0 6px; font-size: .875rem; font-weight: 600; color: var(--muted); }
+.envelope-picker .choice-option input:checked + .choice-card {
+  box-shadow: 0 0 0 1px var(--primary), 0 0 16px color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+/* ---------- หน้าผู้รับ: ซองปิด = ปุ่ม ---------- */
+.env-btn {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 22px;
+  width: 100%;
+  max-width: 340px;
+  padding: 20px 0;
+  font: inherit; color: inherit; text-align: center;
+  overflow-wrap: anywhere;
+  background: none; border: 0;
+  border-radius: var(--gift-radius);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.env-float { display: block; width: 100%; }
+.gift-view[data-state="closed"] .env-float { animation: gift-bob var(--motion-bob) ease-in-out infinite; }
+.gift-view[data-state="closed"] .env-btn:hover .env-art { transform: translateY(-3px); } /* ยกขึ้นแทนขยาย — ไม่ล้นกรอบปุ่มด้านข้าง */
+.env-art { transition: transform var(--motion-hover) ease; }
+
+/* 1. ตราผนึกเด้งแล้วจาง → 2. ฝาปิดพับขึ้น (0→90°) แล้วสลับเป็นฝาเปิดพับลง (90→0°) แกนที่ขอบบนของตัวซอง */
+.env-btn.is-opening .env-seal { animation: env-seal-pop var(--motion-seal-pop) ease-out forwards; }
+.env-btn.is-opening .env-flap-closed { animation: env-flap-close calc(var(--motion-flap-open) / 2) ease-in var(--motion-seal-pop) forwards; }
+.env-btn.is-opening .env-flap-open {
+  animation: env-flap-open calc(var(--motion-flap-open) / 2) ease-out calc(var(--motion-seal-pop) + var(--motion-flap-open) / 2) both;
+}
+/* 3. จดหมายเลื่อนขึ้นจากปากซอง */
+.env-btn.is-letter-out .env-sheet { animation: env-letter-out var(--motion-letter-slide) cubic-bezier(.2, .8, .3, 1) forwards; }
+.env-btn.is-opening .env-label, .env-btn.is-opening .gift-box-label { animation: gift-fade-out var(--motion-seal-pop) ease-in forwards; }
+/* 4. ซองจางและเลื่อนลง (จดหมายในซองหายไป การ์ดจริงรับช่วงที่ตำแหน่งเดียวกัน) */
+.env-btn.is-leaving { animation: env-leave var(--motion-letter-settle) ease-in forwards; pointer-events: none; }
+.env-btn.is-leaving .env-clip { visibility: hidden; }
+
+/* ระหว่างเปิด: ซอง (ตรึงไว้) อยู่เหนือช่อ — ช่อลอยออกมาจากหลังจดหมาย / การ์ดอยู่บนสุด */
+.gift-view.is-envelope-out .env-btn { z-index: 3; pointer-events: none; }
+.gift-view.is-envelope-out .gift-bouquet { z-index: 2; }
+.gift-bouquet.is-pending { visibility: hidden; }
+.gift-view-card.is-letter-in {
+  position: relative; z-index: 4;
+  transform-origin: 0 0;
+  animation: env-card-in var(--motion-letter-settle) ease-out both;
+}
+.gift-again.is-fading-in { animation: gift-fade-in var(--motion-letter-settle) ease-out both; }
+
+@keyframes env-seal-pop {
+  40% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(.5); opacity: 0; }
+}
+@keyframes env-flap-close { to { transform: rotateX(90deg); } }
+@keyframes env-flap-open {
+  from { transform: rotateX(90deg); opacity: 1; }
+  to { transform: rotateX(0); opacity: 1; }
+}
+@keyframes env-letter-out { to { transform: translateY(var(--env-letter-rise)); } }
+@keyframes env-leave { to { transform: translateY(48px); opacity: 0; } }
+@keyframes env-card-in { from { transform: translate(var(--letter-from-x), var(--letter-from-y)) scale(var(--letter-from-s)); } }
+@keyframes gift-fade-out { to { opacity: 0; } }
+
+@media (min-width: 640px) {
+  .env-btn { max-width: 420px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .env-btn { max-width: 300px; gap: 10px; padding: 8px 0; }
+}
+
+/* ---------- การ์ดแบบจดหมาย (packaging = envelope) ---------- */
+/* พื้น = ภาพ letter/plate ของซอง อัตราส่วนขั้นต่ำเท่าแผ่น (ข้อความยาวกว่านั้น การ์ดสูงขึ้นได้)
+ * ระยะขอบ = safe area ของแผ่น / ธีมยังคุมพื้นหลังหน้า สี eyebrow และป้ายดอกไม้ (--gift-accent)
+ * ตัวหนังสืออื่นในการ์ด (ข้อความ ลายเซ็น วันที่ ปุ่มเปลี่ยนหน้า focus) ใช้หมึกของแผ่นแทนสีของธีม
+ * เพราะพื้นการ์ดไม่ใช่ --gift-surface แล้ว (เช่น ธีม elegant ตัวหนังสือสีอ่อนจะมองไม่เห็นบนกระดาษ) */
+.gift-view-card.is-letter {
+  /* ความกว้างการ์ด = min(กล่องแม่, max-width ของ .gift-view-card ใน components.css) — padding % คิดจากกล่องแม่ จึงคูณเอง */
+  --letter-card-w: min(100%, 480px);
+  --letter-pad-t: var(--letter-pad-wide-t);
+  --letter-pad-r: var(--letter-pad-wide-r);
+  --letter-pad-b: var(--letter-pad-wide-b);
+  --letter-pad-l: var(--letter-pad-wide-l);
+  aspect-ratio: var(--letter-ratio);
+  /* S19: ระยะจริง (px) จาก gift-content.js วัดขนาดการ์ดแล้วคำนวณตาม background cover — การ์ดที่สูงกว่า 5:7 ภาพถูกขยายตามความสูง
+   * ระยะที่คิดจากความกว้างจะไม่ตรงพื้นที่ข้อความของแผ่น / ยังไม่วัด (หรือไม่มี ResizeObserver) = ใช้สัดส่วนจากความกว้างแบบเดิม */
+  padding:
+    var(--letter-pad-px-t, calc(var(--letter-card-w) * var(--letter-pad-t))) var(--letter-pad-px-r, calc(var(--letter-card-w) * var(--letter-pad-r)))
+    var(--letter-pad-px-b, calc(var(--letter-card-w) * var(--letter-pad-b))) var(--letter-pad-px-l, calc(var(--letter-card-w) * var(--letter-pad-l)));
+  background: var(--letter-bg) center / cover no-repeat;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.gift-view-card.is-paper {
+  --gift-text: var(--letter-ink);
+  --gift-muted: var(--letter-ink);
+  --gift-focus: var(--letter-ink);
+  color: var(--letter-ink);
+}
+/* S14: eyebrow + ป้ายดอกไม้ใช้หมึกด้วย (สีธีมบนกระดาษ contrast ไม่พอ) — เหลือเส้นใต้ชื่อเป็นสี accent ของธีม */
+.gift-view-card.is-paper .gift-view-eyebrow,
+.gift-view-card.is-paper .gift-view-product-label { color: var(--letter-ink); }
+.gift-view-card.is-acrylic .gift-view-eyebrow,
+.gift-view-card.is-acrylic .gift-view-product-label { color: var(--gift-etched-ink); }
+.gift-view-card.is-acrylic {
+  --gift-text: var(--gift-etched-ink);
+  --gift-muted: var(--gift-etched-ink);
+  color: var(--gift-etched-ink);
+  text-shadow: var(--gift-etched-shadow);
+}
+.gift-view-card.is-letter .gift-view-photo { max-height: 40vh; }
+/* จอแคบกว่า 400px: ขอบ 11% (GEOMETRY.sheet.textSafeNarrow) — 18% ทำให้บรรทัดสั้นเกินไปบนมือถือ */
+@media (max-width: 399px) {
+  .gift-view-card.is-letter {
+    --letter-pad-t: var(--letter-pad-narrow-t);
+    --letter-pad-r: var(--letter-pad-narrow-r);
+    --letter-pad-b: var(--letter-pad-narrow-b);
+    --letter-pad-l: var(--letter-pad-narrow-l);
+  }
+}
+
+/* ไม่มีการเคลื่อนไหว: แตะแล้วเห็น layout สุดท้ายทันที (view.js ข้ามทุกขั้น) */
+@media (prefers-reduced-motion: reduce) {
+  .gift-view .env-float,
+  .gift-view .env-art,
+  .gift-view .env-btn,
+  .gift-view .env-btn *,
+  .gift-view .gift-view-card.is-letter-in,
+  .gift-view .gift-again.is-fading-in { animation: none !important; transition: none !important; }
+}

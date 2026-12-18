@@ -1,0 +1,25 @@
+/* tokens.css — ตัวแปรการออกแบบของตัวแอป (ไม่ใช่ของหน้าผู้รับ — ดู themes.css)
+ * เวลา animation ของขั้นแกะของขวัญ (--motion-*) ไม่ได้อยู่ที่นี่:
+ * main.js ตั้งค่าจาก config.MOTION ลงบน :root ตอนเริ่มแอป
+ */
+
+:root {
+  --font: "Sukhumvit Set", "Leelawadee UI", "Noto Sans Thai", "Thonburi", Tahoma, system-ui, sans-serif;
+
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --text: #2b2724;
+  --muted: #7a716a;
+  --border: #e8e1d8;
+  --primary: #c8553d;
+  --primary-ink: #ffffff;
+  --primary-soft: #fbe9e4;
+  --danger: #b3261e;
+  --focus: #2f6fdb;
+
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgba(43, 39, 36, .06), 0 4px 16px rgba(43, 39, 36, .06);
+  --gutter: 16px;
+  --topbar-h: 49px; /* .topbar: .brand 44 + padding 2×2 + เส้นล่าง 1 — ใช้วางสิ่งที่ sticky ใต้ topbar */
+}

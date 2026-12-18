@@ -1,0 +1,23 @@
+asset-inbox/
+
+# dependency ของ e2e (npm install)
+node_modules/
+
+# ผลของ Playwright
+test-results/
+playwright-report/
+
+# secret ของเครื่องนี้ (ใช้กับ test ฝั่ง node เท่านั้น) — ห้าม commit
+.env
+.env.local
+.env.*.local
+
+# Supabase CLI (D2)
+supabase/.temp/
+supabase/.branches/
+
+# ภาพหน้าจอที่แนบรายงาน (e2e เขียน — นอก test-results ที่ถูกล้างทุกรอบ)
+screenshots/
+
+# เว็บที่ Netlify เผยแพร่ (D5 — node scripts/build-public.mjs สร้างใหม่ทุกครั้ง)
+public/

@@ -1,0 +1,687 @@
+/* unwrap.css — ขั้นแกะของขวัญ
+ * สถานะอยู่ที่ .gift-view[data-state]: closed → opening → open (ควบคุมโดย src/ui/views/view.js)
+ * ช่วงของ opening: สั่น → ฝาลอย → กล่องจางหาย (.is-box-out, ถ้ามีช่อดอกไม้ ช่อลอยขึ้นพร้อมกัน) → การ์ดขึ้น (.is-revealing)
+ * กล่องต้องหายสนิทก่อนการ์ดขึ้นเสมอ: ระหว่าง .is-box-out การ์ดเป็น .is-pending (visibility: hidden)
+ * animate เฉพาะ transform / opacity
+ * เวลาทั้งหมดใช้ var(--motion-*) ซึ่ง main.js ตั้งจาก config.MOTION — ห้ามเขียนตัวเลขเวลาในไฟล์นี้
+ * สีทั้งหมดใช้ var(--gift-*) จาก themes.css — ห้ามเขียนสีตายตัวในไฟล์นี้
+ */
+
+.gift-view-to:focus { outline: none; } /* รับ focus จากโค้ดหลังแกะ ไม่ใช่ปุ่ม */
+.gift-view :focus-visible { outline-color: var(--gift-focus); } /* ขอบ focus ตามธีม: contrast ≥ 3:1 กับพื้น (tests/themes.test.js) */
+
+.gift-box-btn {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 22px;
+  width: 100%;
+  max-width: 360px;
+  padding: 20px 16px;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  overflow-wrap: anywhere;
+  background: none;
+  border: 0;
+  border-radius: var(--gift-radius);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ตัวกล่อง: ทุกขนาดข้างในเป็น em โดย 1em = ความกว้างกล่อง */
+.gift-box {
+  position: relative;
+  display: block;
+  width: 1em; height: 1em;
+  font-size: 180px;
+}
+.gift-box-inner { position: absolute; inset: 0; display: block; transition: transform var(--motion-hover) ease; }
+.gift-box-body,
+.gift-box-lid,
+.gift-box-bow,
+.gift-box-body::before, .gift-box-body::after,
+.gift-box-lid::before,
+.gift-box-bow::before, .gift-box-bow::after { position: absolute; display: block; content: ""; }
+
+.gift-box-body {
+  left: .06em; width: .88em; top: .38em; height: .62em;
+  border-radius: 0 0 .05em .05em;
+  background: linear-gradient(var(--gift-box-shade), transparent 18%), var(--gift-box);
+}
+.gift-box-lid {
+  left: 0; width: 1em; top: .22em; height: .18em;
+  border-radius: .035em;
+  background: linear-gradient(var(--gift-box-light), var(--gift-box-light)), var(--gift-box);
+}
+/* ริบบิ้นไขว้: แนวตั้งพาดทั้งฝาและตัวกล่อง แนวนอนพาดตัวกล่อง */
+.gift-box-body::before,
+.gift-box-lid::before {
+  left: 50%; width: .16em; margin-left: -.08em; top: 0; bottom: 0;
+  background: var(--gift-ribbon);
+}
+.gift-box-body::after {
+  left: 0; right: 0; top: .2em; height: .14em;
+  background: var(--gift-ribbon);
+}
+/* โบว์: ปม + ห่วงสองข้าง */
+.gift-box-bow {
+  left: 50%; bottom: calc(100% - .02em);
+  width: .1em; height: .075em; margin-left: -.05em;
+  border-radius: .02em;
+  background: var(--gift-ribbon);
+}
+.gift-box-bow::before,
+.gift-box-bow::after {
+  bottom: 35%;
+  width: .22em; height: .16em;
+  border: .04em solid var(--gift-ribbon);
+}
+.gift-box-bow::before {
+  right: 50%;
+  border-radius: 50% 50% 0 50%;
+  transform-origin: bottom right;
+  transform: rotate(-14deg);
+}
+.gift-box-bow::after {
+  left: 50%;
+  border-radius: 50% 50% 50% 0;
+  transform-origin: bottom left;
+  transform: rotate(14deg);
+}
+
+.gift-box-label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; width: 100%; }
+.gift-box-to { font-size: 1.5rem; font-weight: var(--gift-name-weight); line-height: 1.3; color: var(--gift-text); }
+.gift-box-from { font-size: 1rem; color: var(--gift-text); }
+.gift-box-hint { margin-top: 10px; font-size: .9375rem; color: var(--gift-muted); }
+
+.gift-again {
+  min-height: 44px; padding: 0 18px;
+  font: inherit; font-size: .875rem;
+  color: var(--gift-muted);
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: var(--gift-radius);
+  cursor: pointer;
+}
+
+/* closed: ลอยขึ้นลงเบาๆ */
+.gift-view[data-state="closed"] .gift-box { animation: gift-bob var(--motion-bob) ease-in-out infinite; }
+.gift-view[data-state="closed"] .gift-box-btn:hover .gift-box-inner { transform: scale(1.03); }
+
+/* opening ช่วง 1: สั่น → ช่วง 2: ฝาลอยขึ้น หมุน จาง (เริ่มหลังสั่นจบ) */
+.gift-view[data-state="opening"] .gift-box-inner { animation: gift-shake var(--motion-shake) ease-in-out; }
+.gift-view[data-state="opening"] .gift-box-lid { animation: gift-lid-off var(--motion-lid) var(--motion-shake) ease-in forwards; }
+
+/* opening ช่วง exit: กล่องย่อและจางหาย — ถ้ามีช่อดอกไม้ กล่องจางตลอดช่วงที่ช่อลอยขึ้น */
+.gift-view.is-box-out .gift-box-btn { animation: gift-box-out var(--motion-box-out) ease-in forwards; pointer-events: none; }
+.gift-view.is-box-out.has-bouquet .gift-box-btn { animation-duration: var(--motion-bouquet-rise); }
+.gift-view-card.is-pending,
+.gift-again.is-pending { visibility: hidden; } /* จองพื้นที่ไว้ แต่ยังมองไม่เห็นและ screen reader อ่านไม่ได้ */
+
+/* opening ช่วง reveal: การ์ดเลื่อนขึ้น (กล่องถูกถอดออกแล้ว) */
+.gift-view.is-revealing .gift-view-card { animation: gift-card-in var(--motion-reveal) ease-out both; }
+.gift-view.is-revealing .gift-again { animation: gift-fade-in var(--motion-reveal) ease-out both; }
+
+@keyframes gift-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes gift-shake {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  25% { transform: translateX(-4px) rotate(-2deg); }
+  75% { transform: translateX(4px) rotate(2deg); }
+}
+@keyframes gift-lid-off { to { transform: translateY(-.45em) rotate(-14deg); opacity: 0; } }
+@keyframes gift-box-out { to { transform: scale(.82); opacity: 0; } }
+@keyframes gift-card-in { from { transform: translateY(24px); opacity: 0; } }
+@keyframes gift-fade-in { from { opacity: 0; } }
+
+/* ---------- ช่อดอกไม้ (ของขวัญที่มี block product) ---------- */
+/* ตัวหลักของหน้าผู้รับ อยู่นอกและเหนือการ์ด — สร้างโดย src/ui/components/bouquet.js
+ * --bouquet-accent (สีจากแคตตาล็อก) และ --bouquet-from-y (ระยะจากปากกล่อง) ตั้งโดย JS
+ */
+
+.gift-bouquet {
+  position: relative; z-index: 1; /* อยู่เหนือกล่องที่กำลังจาง */
+  display: grid; place-items: center;
+  width: 100%; max-width: 360px;
+}
+.gift-bouquet-glow {
+  position: absolute; inset: 6% 2% 14%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--bouquet-accent), transparent);
+  opacity: var(--gift-bouquet-glow);
+  pointer-events: none;
+}
+/* เงาวงรีนุ่มๆ ใต้ช่อ — อยู่นิ่งขณะช่อแกว่ง (แกว่งเฉพาะภาพ) */
+.gift-bouquet-shadow {
+  position: absolute; left: 50%; bottom: 0;
+  width: 46%; height: 7%;
+  transform: translate(-50%, 40%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--gift-bouquet-shadow), transparent);
+  pointer-events: none;
+}
+.gift-bouquet-image {
+  position: relative;
+  display: block;
+  width: auto; max-width: 100%;
+  height: auto; max-height: 55vh;
+  transform-origin: 50% 82%; /* แกว่งรอบจุดที่มือถือช่อ */
+}
+
+/* ช่วง exit: ลอยขึ้นจากปากกล่อง (ย่อ 60%) ไปยังตำแหน่งจริง เกินเล็กน้อย (1.04) แล้วคืนตัว — ภายในเวลาเดิม */
+.gift-bouquet.is-rising { animation: gift-bouquet-rise var(--motion-bouquet-rise) ease-out both; }
+/* หลังหยุด: แกว่งเบาๆ วนไป */
+.gift-bouquet.is-settled .gift-bouquet-image { animation: gift-bouquet-sway var(--motion-bouquet-sway) ease-in-out infinite; }
+
+@keyframes gift-bouquet-rise {
+  0% { transform: translate(var(--bouquet-from-x, 0px), var(--bouquet-from-y)) scale(.6); opacity: 0; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  30% { opacity: 1; }
+  78% { transform: translate(0, 0) scale(1.04); animation-timing-function: ease-out; }
+  100% { transform: translate(0, 0) scale(1); opacity: 1; }
+}
+@keyframes gift-bouquet-sway {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(1.5deg); }
+  75% { transform: rotate(-1.5deg); }
+}
+
+/* ---------- effect: petals (สินค้าประเภท flower) ---------- */
+/* สร้างและลบโดย src/ui/effects/petals.js — ตำแหน่ง ระยะ มุม และจังหวะของแต่ละกลีบมาจาก --petal-* ที่ JS ตั้ง */
+
+.petals {
+  position: absolute; inset: 0; z-index: 2;
+  overflow: hidden; /* กลีบที่ร่วงเลยกรอบต้องไม่ทำให้เกิด scroll */
+  pointer-events: none;
+}
+.petal {
+  position: absolute;
+  left: var(--petals-x); top: var(--petals-y);
+  width: 14px; height: 18px; margin: -9px 0 0 -7px;
+  border-radius: 80% 0 80% 0; /* ทรงกลีบดอก */
+  background: var(--petal-color, var(--gift-accent));
+  opacity: 0;
+  animation: petal-fall var(--motion-petals) ease-in var(--petal-delay) forwards;
+}
+.petal:nth-child(3n) { width: 11px; height: 14px; }
+
+@keyframes petal-fall {
+  0% { transform: translate(var(--petal-x), 0) rotate(0); opacity: 0; }
+  12% { opacity: .9; }
+  75% { opacity: .9; }
+  100% { transform: translate(calc(var(--petal-x) + var(--petal-drift)), var(--petal-fall)) rotate(var(--petal-rot)); opacity: 0; }
+}
+
+/* ---------- effect: sparkle (หลังช่อดอกไม้หยุด) ---------- */
+/* สร้างและลบโดย src/ui/effects/sparkle.js — ตำแหน่ง ขนาด สี และจังหวะมาจาก --sparkle-* ที่ JS ตั้ง */
+
+.sparkles {
+  position: absolute; inset: 0; z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sparkle {
+  position: absolute;
+  left: var(--sparkle-x); top: var(--sparkle-y);
+  width: var(--sparkle-size); height: var(--sparkle-size);
+  margin: calc(var(--sparkle-size) / -2) 0 0 calc(var(--sparkle-size) / -2);
+  background: var(--sparkle-color, var(--gift-accent));
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); /* ดาว 4 แฉก */
+  opacity: 0;
+  animation: sparkle-twinkle var(--motion-sparkle) ease-in-out var(--sparkle-delay) forwards;
+}
+
+@keyframes sparkle-twinkle {
+  0% { transform: scale(0) rotate(0); opacity: 0; }
+  40% { transform: scale(1) rotate(45deg); opacity: 1; }
+  100% { transform: scale(0) rotate(90deg); opacity: 0; }
+}
+
+/* ---------- effect: confetti (ธีมที่มี effects: ['confetti']) ---------- */
+/* สร้างและลบโดย src/ui/effects/confetti.js — ตำแหน่งและมุมของแต่ละชิ้นมาจาก --confetti-* ที่ JS ตั้ง */
+
+.confetti {
+  position: absolute; inset: 0; z-index: 2;
+  overflow: hidden; /* ชิ้นที่ปลิวออกนอกกรอบต้องไม่ทำให้เกิด scroll */
+  pointer-events: none;
+}
+.confetti-piece {
+  position: absolute;
+  left: var(--confetti-x); top: var(--confetti-y);
+  width: 10px; height: 14px; margin: -7px 0 0 -5px;
+  border-radius: 2px;
+  background: var(--gift-accent);
+  opacity: 0;
+  animation: confetti-burst var(--motion-confetti) forwards;
+}
+.confetti-piece:nth-child(3n + 1) { background: var(--gift-ribbon); }
+.confetti-piece:nth-child(3n + 2) { width: 9px; height: 9px; border-radius: 50%; background: var(--gift-box); }
+
+@keyframes confetti-burst {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; animation-timing-function: ease-out; }
+  40% { transform: translate(calc(var(--confetti-dx) * .75), var(--confetti-rise)) rotate(calc(var(--confetti-rot) * .5)); animation-timing-function: ease-in; }
+  70% { opacity: 1; }
+  100% { transform: translate(var(--confetti-dx), var(--confetti-fall)) rotate(var(--confetti-rot)); opacity: 0; }
+}
+
+/* กล่องขนาดเล็กแบบนิ่ง ใช้ในตัวเลือกธีม (animation ของกล่องผูกกับ .gift-view[data-state] จึงไม่เล่นที่นี่) */
+.gift-box-mini { font-size: 46px; }
+
+@media (min-width: 640px) {
+  .gift-box { font-size: 220px; }
+  .gift-box-to { font-size: 1.75rem; }
+  .gift-box-mini { font-size: 56px; }
+  .gift-bouquet { max-width: 420px; }
+}
+
+/* มือถือแนวนอน (จอเตี้ย): ช่อดอกไม้อยู่ซ้าย การ์ดอยู่ขวา — ช่อไม่ดันการ์ดตกจอ / กล่องเล็กลงให้พอดีจอ */
+@media (orientation: landscape) and (max-height: 500px) {
+  .gift-view { padding-top: 64px; padding-bottom: 24px; }
+  .gift-view.has-bouquet {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    column-gap: 24px;
+  }
+  .gift-view.has-bouquet .gift-again { grid-column: 1 / -1; }
+  /* การ์ดสูงกว่าจอ: ช่อชิดบนและค้างอยู่ในจอระหว่างเลื่อนอ่านการ์ด */
+  .gift-view.has-bouquet .gift-bouquet { align-self: start; position: sticky; top: 64px; }
+  .gift-bouquet-image { max-height: calc(100vh - 96px); max-height: calc(100dvh - 96px); }
+  .gift-box { font-size: 120px; }
+  .gift-box-btn { gap: 10px; padding: 8px 16px; }
+}
+
+/* ---------- กำลังเตรียมของขวัญ (ถอดรหัสภาพนานเกิน loadingDelayMs) ---------- */
+.gift-loading { align-content: center; justify-items: center; gap: 14px; }
+.gift-loading-dots { display: flex; gap: 10px; }
+.gift-loading-dots span {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--gift-accent);
+  animation: gift-loading-pulse var(--motion-loading-pulse) ease-in-out infinite;
+}
+.gift-loading-dots span:nth-child(2) { animation-delay: calc(var(--motion-loading-pulse) / 6); }
+.gift-loading-dots span:nth-child(3) { animation-delay: calc(var(--motion-loading-pulse) / 3); }
+.gift-loading-text { margin: 0; font-size: .9375rem; color: var(--gift-muted); }
+@keyframes gift-loading-pulse {
+  0%, 100% { transform: scale(.7); opacity: .45; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* ---------- ช่อจัดเอง / ดอกเดียว ในหน้าผู้รับ (bouquet-composer.js) ---------- */
+/* ภาพประกอบจากหลายชั้น: กรอบตามสัดส่วน canvas แทน <img> — ขนาดเท่าช่อสำเร็จ (สูงไม่เกิน 55vh) / ดอกเดียวกว้างไม่เกิน 220px */
+.gift-bouquet-image.is-custom { width: min(100%, calc(55vh * var(--composer-w) / var(--composer-h))); transform-origin: 50% 82%; }
+.gift-bouquet-image.is-stem { width: min(100%, 220px); transform-origin: 50% 70%; }
+
+/* ไม่มีการเคลื่อนไหวเลย (view.js ข้ามไป open ทันทีเมื่อแตะ) */
+@media (prefers-reduced-motion: reduce) {
+  .gift-view .gift-box,
+  .gift-view .gift-box-inner,
+  .gift-view .gift-box-lid,
+  .gift-view .gift-box-btn,
+  .gift-view .gift-view-card,
+  .gift-view .gift-again,
+  .gift-view .gift-bouquet,
+  .gift-view .gift-bouquet-image,
+  .gift-loading-dots span { animation: none !important; }
+  .gift-view .gift-box-btn:hover .gift-box-inner { transform: none; }
+  .confetti,
+  .petals,
+  .sparkles,
+  .snow,
+  .fireworks,
+  .hearts { display: none; }
+}
+
+/* ---------- effect ธีมเทศกาล (S18) — สร้างและลบโดย src/ui/effects/{snow,fireworks,hearts}.js ----------
+ * ตำแหน่ง ขนาด และจังหวะต่อชิ้นมาจาก custom property ที่ JS ตั้ง / สีจาก token ของธีม (ขาว/ชมพูของพลุมาจาก config)
+ */
+.snow, .fireworks, .hearts {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+/* S19: หิมะอยู่หลังทุกอย่างในหน้า (เหนือพื้นหลังเท่านั้น) — .gift-view เป็น stacking context ของตัวเอง z-index ติดลบจึงไม่หลุดไปหลังพื้น */
+.gift-view { isolation: isolate; }
+.snow { z-index: -1; }
+.fireworks, .hearts { z-index: 3; } /* ครั้งเดียวตอนเปิด: อยู่เหนือช่อดอกไม้ / หิมะอยู่ชั้นล่าง */
+/* หิมะ (xmas): ตกช้าๆ วนตลอดเวลา — สีพื้นการ์ดมีขอบเงาสี muted ให้เห็นบนพื้นสีครีม */
+.snowflake {
+  position: absolute; top: -12px; left: var(--flake-x);
+  width: var(--flake-size); height: var(--flake-size);
+  border-radius: 50%;
+  background: var(--gift-surface);
+  box-shadow: 0 0 3px var(--gift-muted);
+  opacity: .85;
+  animation: snow-fall var(--flake-duration, var(--motion-snow)) linear var(--flake-delay) infinite;
+}
+@keyframes snow-fall {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(var(--flake-drift), 50vh); }
+  100% { transform: translate(0, calc(100vh + 24px)); }
+}
+/* พลุ (newyear): อนุภาคพุ่งออกเป็นวงจากจุดระเบิด แล้วจาง */
+.firework { position: absolute; left: var(--firework-x); top: var(--firework-y); }
+.firework-spark {
+  position: absolute; left: 0; top: -1.5px;
+  width: 14px; height: 3px; border-radius: 2px;
+  background: var(--spark-color, var(--gift-accent));
+  box-shadow: 0 0 6px var(--spark-color, var(--gift-accent));
+  transform-origin: 0 50%;
+  opacity: 0;
+  animation: firework-burst var(--firework-duration) ease-out var(--firework-delay) forwards;
+}
+/* เส้นหมุนตามมุมของตัวเอง แล้ววิ่งออกจากจุดระเบิด — ท้ายทางตกลงเล็กน้อย */
+@keyframes firework-burst {
+  0% { transform: rotate(var(--spark-angle)) translateX(0) scaleX(.3); opacity: 1; }
+  55% { opacity: 1; }
+  100% { transform: rotate(var(--spark-angle)) translateX(var(--spark-dist)) scaleX(1); opacity: 0; }
+}/* หัวใจ (valentine): ลอยขึ้นจากขอบล่างครั้งเดียว — รูปหัวใจจากสี่เหลี่ยมหมุน 45° + วงกลม 2 วง */
+.heart {
+  position: absolute; left: var(--heart-x); top: var(--hearts-bottom);
+  width: var(--heart-size); height: var(--heart-size);
+  opacity: 0;
+  animation: heart-rise var(--heart-duration) ease-out var(--heart-delay) forwards;
+}
+.heart::before, .heart::after {
+  content: ''; position: absolute; top: 0;
+  width: 50%; height: 80%;
+  background: var(--gift-accent);
+  border-radius: 50% 50% 0 0;
+}
+.heart::before { left: 50%; transform: rotate(-45deg); transform-origin: 0 100%; }
+.heart::after { left: 0; transform: rotate(45deg); transform-origin: 100% 100%; }
+.heart:nth-child(2n)::before, .heart:nth-child(2n)::after { background: var(--gift-box); }
+@keyframes heart-rise {
+  0% { transform: translate(0, 0) scale(.6); opacity: 0; }
+  15% { opacity: .95; }
+  70% { opacity: .9; }
+  100% { transform: translate(var(--heart-drift), var(--heart-rise)) scale(1); opacity: 0; }
+}
+
+/* ---------- เค้กเป่าเทียน (S19 — src/ui/components/cake-hero.js + cake-composer.js) ----------
+ * ใช้โครงลอยขึ้น / แสงเรือง / เงาของช่อดอกไม้ (.gift-bouquet) แต่ไม่แกว่ง
+ * เปลวไฟ: class is-flicker (หน้าผู้รับ) = กะพริบเบาๆ / is-blown = ไฟดับไล่ทีละเล่ม (--i × candle-step) แล้วควันลอยขึ้นจาง
+ */
+.gift-bouquet[data-kind="cake"].is-settled .gift-bouquet-image { animation: none; }
+/* กรอบรอบของขวัญหลัก (แสงเรือง + เงา + ตัวของขวัญ — S20 ลูกโป่งวางในนี้หลังของขวัญ) ทุกชนิดใช้ร่วมกัน */
+.gift-hero-stage { position: relative; display: grid; place-items: center; width: 100%; }
+.gift-cake .gift-bouquet-shadow { bottom: 11%; width: 52%; } /* จานเค้กอยู่ที่ ~96% ของ canvas (bbox ล่าง 1340/1400) — เงาอยู่ใต้จาน ไม่ใช่ขอบล่างของ canvas */
+.gift-cake-btn {
+  display: block; width: min(100%, 320px);
+  padding: 0; border: 0; margin: 0;
+  background: none; cursor: pointer;
+  border-radius: var(--gift-radius);
+}
+.gift-cake-btn .composer { width: 100%; overflow: visible; }
+.gift-cake-btn:focus-visible { outline: 3px solid var(--gift-focus); outline-offset: 4px; }
+.gift-cake-btn[aria-disabled="true"] { cursor: default; }
+.gift-cake-foot { display: grid; justify-items: center; gap: 8px; margin-top: 6px; text-align: center; }
+.gift-cake-hint { margin: 0; font-size: .9375rem; line-height: 1.5; color: var(--gift-muted); }
+.gift-cake-hint[hidden], .gift-cake-wish[hidden], .gift-cake-relight[hidden] { display: none; }
+.gift-cake-wish { margin: 0; font-size: 1.125rem; font-weight: 700; color: var(--gift-text); }
+.gift-cake-wish.is-pop { animation: gift-wish-pop var(--motion-wish-pop) cubic-bezier(.2, .9, .3, 1.3) both; }
+.gift-cake-relight {
+  min-height: 44px; padding: 0 16px;
+  font: inherit; font-size: .875rem; color: var(--gift-text);
+  background: var(--gift-surface); border: 1px solid var(--gift-muted); border-radius: 999px;
+  cursor: pointer;
+}
+.gift-cake-relight:focus-visible { outline: 3px solid var(--gift-focus); outline-offset: 2px; }
+@keyframes gift-wish-pop {
+  0% { transform: scale(.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ไฟ + ควัน (ชั้นของ composer — ตำแหน่งจาก core/compose.js composeCake) */
+.composer-flame { transform-origin: 50% 86%; } /* โคนเปลวไฟ = FLAME_BASE */
+.composer-smoke { transform-origin: 47% 97%; opacity: 0; }
+.composer.is-flicker .composer-flame { animation: gift-flame-flicker var(--motion-flame-flicker) ease-in-out infinite alternate; }
+.composer.is-flicker:not(.is-blown) .composer-flame:nth-of-type(2n) { animation-direction: alternate-reverse; } /* เป่าแล้วต้องเล่นไปข้างหน้า (ไฟจบที่ดับ) */
+.composer.is-blown .composer-flame { animation: gift-flame-out var(--motion-candle-out) ease-in calc(var(--i) * var(--motion-candle-step)) forwards; }
+.composer.is-blown .composer-smoke { animation: gift-smoke-rise var(--motion-smoke) ease-out calc(var(--i) * var(--motion-candle-step) + var(--motion-candle-out)) forwards; }
+@keyframes gift-flame-flicker {
+  0% { transform: scale(1) rotate(-2deg); }
+  50% { transform: scale(1.05, .95) rotate(1.5deg); }
+  100% { transform: scale(.96, 1.05) rotate(-1deg); }
+}
+@keyframes gift-flame-out {
+  to { transform: scale(.2, .1); opacity: 0; }
+}
+@keyframes gift-smoke-rise {
+  0% { transform: translateY(0) scale(.6); opacity: 0; }
+  25% { opacity: .85; }
+  100% { transform: translateY(-45%) scale(1.15); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .composer.is-flicker .composer-flame { animation: none; }
+  .composer.is-blown .composer-flame { animation: none; opacity: 0; }
+  .composer-smoke { display: none; }
+  .gift-cake-wish.is-pop { animation: none; }
+}
+
+/* ---------- ช็อกโกแลต / ตุ๊กตา (S20 — src/ui/components/gift-item-hero.js) ----------
+ * โครงลอยขึ้น / แสงเรือง / เงา / คำใบ้ เหมือนเค้ก (ไม่แกว่ง) — แตะ: ช็อกโกแลตเด้ง / ตุ๊กตาถูกกอด (is-tap, --motion-gift-tap)
+ */
+.gift-bouquet.gift-item.is-settled .gift-bouquet-image { animation: none; }
+.gift-item .gift-bouquet-shadow { bottom: 4%; width: 56%; } /* ฐานของช็อกโกแลต/ตุ๊กตาอยู่ที่ ~97% ของ canvas (bbox ล่าง 1353–1360/1400) */
+.gift-item-btn {
+  display: block; width: min(100%, 300px);
+  padding: 0; border: 0; margin: 0;
+  background: none; cursor: pointer;
+  border-radius: var(--gift-radius);
+}
+.gift-item-img { display: block; width: 100%; height: auto; transform-origin: 50% 96%; }
+.gift-item-btn:focus-visible { outline: 3px solid var(--gift-focus); outline-offset: 4px; }
+.gift-item-btn.is-tap[data-kind="chocolate"] .gift-item-img { animation: gift-choc-bounce var(--motion-gift-tap) ease-out; }
+.gift-item-btn.is-tap[data-kind="teddy"] .gift-item-img { animation: gift-teddy-hug var(--motion-gift-tap) ease-in-out; }
+.gift-hero-foot { display: grid; justify-items: center; gap: 8px; margin-top: 6px; text-align: center; }
+.gift-hero-hint { margin: 0; font-size: .9375rem; line-height: 1.5; color: var(--gift-muted); }
+.gift-hero-done { margin: 0; font-size: 1.125rem; font-weight: 700; color: var(--gift-text); }
+.gift-hero-done.is-pop { animation: gift-wish-pop var(--motion-wish-pop) cubic-bezier(.2, .9, .3, 1.3) both; }
+.gift-hero-hint[hidden], .gift-hero-done[hidden] { display: none; }
+@keyframes gift-choc-bounce {
+  0% { transform: translateY(0) scale(1); }
+  28% { transform: translateY(-10%) scale(1.02); }
+  48% { transform: translateY(0) scale(1.04, .95); }
+  66% { transform: translateY(-4%) scale(1); }
+  82% { transform: translateY(0) scale(1.015, .985); }
+  100% { transform: translateY(0) scale(1); }
+}
+/* กอด: บีบเข้า (กว้างขึ้น เตี้ยลง) แล้วเด้งคืน 2 ครั้ง */
+@keyframes gift-teddy-hug {
+  0% { transform: scale(1, 1); }
+  26% { transform: scale(1.04, .94); }
+  46% { transform: scale(.98, 1.03); }
+  64% { transform: scale(1.02, .97); }
+  82% { transform: scale(.995, 1.01); }
+  100% { transform: scale(1, 1); }
+}
+
+/* ---------- ลูกโป่ง (S20 — src/ui/components/balloons.js + core/compose.js balloonFan) ----------
+ * ขนาด/มุม/เชือกต่อลูก (--balloon-*) และพื้นที่ที่จองด้านบน (--balloons-room) ตั้งจาก JS ตามขนาดจริงของของขวัญหลัก
+ * ปลายเชือกทุกลูกรวมที่ปม: กลางของขวัญหลัก สูงจากขอบล่างเล็กน้อย (--balloons-knot) — หมุนรอบจุดนั้น
+ * มีลูกโป่ง: ของขวัญหลักเล็กลง (ลูกโป่งต้องพ้นขอบบนของของขวัญโดยไม่ล้นจอด้านข้าง)
+ */
+/* stage เป็น container: ความสูงของของขวัญหลักไม่เกิน 55% ของความกว้าง stage (cqw) → ลูกโป่งกาง ±25° เหนือของขวัญได้โดยไม่ล้นจอ */
+.gift-bouquet.has-balloons > .gift-hero-stage { padding-top: var(--balloons-room, 0px); container-type: inline-size; }
+.gift-bouquet.has-balloons .gift-bouquet-image { max-height: min(38vh, 55cqw); }
+.gift-bouquet.has-balloons .gift-bouquet-image.is-custom,
+.gift-bouquet.has-balloons .gift-bouquet-image.is-stem { width: min(100%, calc(min(38vh, 55cqw) * var(--composer-w) / var(--composer-h))); }
+.gift-bouquet.has-balloons .gift-cake-btn,
+.gift-bouquet.has-balloons .gift-item-btn { width: min(100%, 30vh, 44cqw); } /* ภาพ 4:5 → สูง ≤ 55cqw */
+@media (min-width: 640px) {
+  .gift-bouquet.has-balloons { max-width: 480px; }
+}
+.gift-balloons {
+  position: absolute; left: 50%; bottom: var(--balloons-knot, 0px); /* ปม: ซ่อนหลังฐานของของขวัญหลัก (BALLOON_COMPOSE.knot) */
+  width: var(--balloons-w, 0px); height: var(--balloons-h, 0px);
+  transform: translateX(-50%);
+  padding: 0; margin: 0; border: 0;
+  background: none; font: inherit; cursor: pointer;
+  border-radius: var(--gift-radius);
+  pointer-events: none; /* แตะได้เฉพาะตัวลูกโป่ง ช่องว่างระหว่างลูกไม่นับ */
+}
+.gift-balloons[hidden] { display: none; }
+.gift-balloons:focus-visible { outline: 3px solid var(--gift-focus); outline-offset: 4px; }
+/* กรอบของแต่ละลูก = ตัวลูกโป่งถึงปม (ตัดส่วนโปร่งของไฟล์ออก) — ภาพเต็มวางเลื่อนเข้าไป (--balloon-crop-*) / หมุนรอบปลายเชือก */
+.gift-balloon {
+  --balloon-shift: calc(-1 * var(--balloon-origin-x));
+  position: absolute; left: 50%; bottom: 0;
+  width: var(--balloon-box-w); height: var(--balloon-box-h);
+  overflow: hidden;
+  transform-origin: var(--balloon-origin-x) 100%;
+  transform: translateX(var(--balloon-shift)) rotate(var(--balloon-angle));
+  pointer-events: auto;
+}
+.gift-balloon-img {
+  position: absolute; left: calc(-1 * var(--balloon-crop-x)); top: calc(-1 * var(--balloon-crop-y));
+  width: var(--balloon-w); max-width: none; height: var(--balloon-h);
+}
+/* เชือกที่ต่อจากปลายเชือกในภาพ (98.9% ของความสูงไฟล์) ลงมาถึงปม */
+.gift-balloon-line {
+  position: absolute; left: calc(var(--balloon-origin-x) - .75px); bottom: 0;
+  top: calc(var(--balloon-h) * .989 - var(--balloon-crop-y) - 2px);
+  width: 1.5px; border-radius: 1px;
+  background: var(--gift-balloon-string);
+}
+/* แกว่งเบาๆ รอบปม แต่ละลูกไม่พร้อมกัน (หลังลอยถึงที่) */
+.gift-bouquet:not(.is-rising):not(.is-pending) .gift-balloons:not(.is-released):not(.is-returning) .gift-balloon {
+  animation: gift-balloon-sway var(--motion-balloon-sway) ease-in-out calc(var(--balloon-phase) * var(--motion-balloon-sway) * -1) infinite;
+}
+/* ตอนแกะ: ลอยขึ้นตามหลังของขวัญหลัก */
+.gift-bouquet.is-rising .gift-balloons { animation: gift-balloons-rise var(--motion-bouquet-rise) ease-out var(--motion-balloon-lag) both; }
+/* ปล่อย: ลอยขึ้นฟ้าทีละลูก / เรียกกลับ: ลอยลงมาที่เดิม */
+.gift-balloons.is-released .gift-balloon {
+  animation: gift-balloon-fly var(--motion-balloon-release) ease-in calc(var(--balloon-step) * var(--motion-balloon-step)) forwards;
+}
+.gift-balloons.is-returning .gift-balloon {
+  animation: gift-balloon-return var(--motion-bouquet-rise) ease-out calc(var(--balloon-step) * var(--motion-balloon-step)) both;
+}
+@keyframes gift-balloons-rise {
+  0% { transform: translate(-50%, 35%); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: translate(-50%, 0); opacity: 1; }
+}
+/* แกว่ง ±3° (= BALLOON_COMPOSE.sway — balloonFan เผื่อที่ไว้แล้ว) */
+@keyframes gift-balloon-sway {
+  0%, 100% { transform: translateX(var(--balloon-shift)) rotate(calc(var(--balloon-angle) - 3deg)); }
+  50% { transform: translateX(var(--balloon-shift)) rotate(calc(var(--balloon-angle) + 3deg)); }
+}
+@keyframes gift-balloon-fly {
+  0% { transform: translateX(var(--balloon-shift)) rotate(var(--balloon-angle)); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(calc(var(--balloon-shift) + var(--balloon-angle) * 4px), -120vh) rotate(calc(var(--balloon-angle) * .4)); opacity: 0; }
+}
+@keyframes gift-balloon-return {
+  0% { transform: translate(var(--balloon-shift), -40vh) rotate(var(--balloon-angle)); opacity: 0; }
+  100% { transform: translateX(var(--balloon-shift)) rotate(var(--balloon-angle)); opacity: 1; }
+}
+.gift-balloons-foot { display: grid; justify-items: center; gap: 8px; margin-top: 6px; text-align: center; }
+.gift-balloons-done { margin: 0; font-size: 1rem; font-weight: 600; color: var(--gift-text); }
+.gift-balloons-done[hidden], .gift-balloons-recall[hidden] { display: none; }
+.gift-balloons-recall {
+  min-height: 44px; padding: 0 16px;
+  font: inherit; font-size: .875rem; color: var(--gift-text);
+  background: var(--gift-surface); border: 1px solid var(--gift-muted); border-radius: 999px;
+  cursor: pointer;
+}
+.gift-balloons-recall:focus-visible { outline: 3px solid var(--gift-focus); outline-offset: 2px; }
+
+/* มือถือแนวนอน: ของขวัญหลักอยู่คอลัมน์ซ้าย — เหลือที่ด้านบนให้ลูกโป่ง */
+@media (orientation: landscape) and (max-height: 500px) {
+  .gift-bouquet.has-balloons .gift-bouquet-image { max-height: min(calc((100dvh - 96px) * .55), 55cqw); }
+  .gift-bouquet.has-balloons .gift-bouquet-image.is-custom,
+  .gift-bouquet.has-balloons .gift-bouquet-image.is-stem { width: min(100%, calc(min(calc((100dvh - 96px) * .55), 55cqw) * var(--composer-w) / var(--composer-h))); }
+  .gift-bouquet.has-balloons .gift-cake-btn,
+  .gift-bouquet.has-balloons .gift-item-btn { width: min(100%, calc((100dvh - 96px) * .44), 44cqw); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gift-item-btn.is-tap .gift-item-img,
+  .gift-hero-done.is-pop,
+  .gift-bouquet .gift-balloon,
+  .gift-bouquet .gift-balloons,
+  .gift-balloons.is-released .gift-balloon,
+  .gift-balloons.is-returning .gift-balloon { animation: none !important; }
+}
+
+/* ---------- ตั้งเวลาเปิด (S22 — src/ui/components/locked-gift.js) ----------
+ * ก่อนถึงเวลา: กล่อง/ซองปิด สีจางลงเล็กน้อย ไม่ลอย + ป้ายกุญแจกลางตัวกล่อง + นับถอยหลังใต้กล่อง
+ * แตะก่อนเวลา: สั่นเบาๆ (is-denied) / ปลดล็อก: ป้ายกุญแจหด-จาง (is-unlocking) พร้อมประกาย */
+.gift-view.is-locked .gift-box,
+.gift-view.is-locked .env-float { animation: none; }
+.gift-view.is-locked .gift-box-inner,
+.gift-view.is-locked .env-art > :not(.gift-lock) { filter: saturate(.55) opacity(.75); }
+.gift-view.is-locked .gift-box-hint { display: none; } /* "แตะเพื่อแกะ" ยังไม่จริง — ใช้นับถอยหลังแทน */
+.gift-view.is-locked .gift-box-btn:hover .gift-box-inner { transform: none; }
+.gift-lock {
+  position: absolute; left: 50%; top: 50%; z-index: 8;
+  display: grid; place-items: center;
+  width: 30%; min-width: 40px; max-width: 64px; aspect-ratio: 1;
+  font-size: 1rem;
+  color: var(--gift-text);
+  background: var(--gift-surface);
+  border: 2px solid var(--gift-accent);
+  border-radius: 50%;
+  box-shadow: var(--gift-card-shadow);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.gift-lock svg { width: 55%; height: 55%; }
+.gift-lock.is-unlocking { animation: gift-lock-off var(--motion-sparkle) ease-in forwards; }
+@keyframes gift-lock-off {
+  35% { transform: translate(-50%, -50%) scale(1.15) rotate(-10deg); opacity: 1; }
+  to { transform: translate(-50%, -50%) scale(.4); opacity: 0; }
+}
+.gift-box-btn.is-denied .gift-box-inner,
+.env-btn.is-denied .env-art { animation: gift-locked-shake var(--motion-locked-shake) ease-in-out; }
+@keyframes gift-locked-shake {
+  20% { transform: translateX(-5px) rotate(-2deg); }
+  45% { transform: translateX(5px) rotate(2deg); }
+  70% { transform: translateX(-3px) rotate(-1deg); }
+  90% { transform: translateX(2px); }
+}
+.gift-locked { display: grid; justify-items: center; gap: 2px; width: 100%; max-width: 360px; text-align: center; }
+.gift-locked-in { margin: 0; font-size: .9375rem; color: var(--gift-muted); }
+.gift-countdown { margin: 0; font-size: 2rem; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; color: var(--gift-text); }
+.gift-locked-at { margin: 4px 0 0; font-size: .9375rem; color: var(--gift-text); }
+@media (prefers-reduced-motion: reduce) {
+  .gift-lock.is-unlocking,
+  .gift-box-btn.is-denied .gift-box-inner,
+  .env-btn.is-denied .env-art { animation: none !important; }
+}
+
+/* ---------- เสียง (S23 — src/ui/components/sound-controls.js) ----------
+ * ปุ่มมุมขวาบน (fixed, อยู่นอก .gift-view จึงมี data-theme ของตัวเอง) — ใต้แถบตัวอย่างเมื่อมีแถบ
+ * chip "เปิดเสียง" ใต้กล่อง/ซองตอนยังปิด (aria-pressed) / ไอคอน: เปิด = คลื่นเสียง, ปิด = กากบาท */
+.sound-toggle {
+  position: fixed; top: 12px; right: 12px; z-index: 14;
+  display: grid; place-items: center;
+  width: 44px; height: 44px; padding: 0;
+  color: var(--gift-text);
+  background: var(--gift-surface);
+  border: 1px solid var(--gift-muted);
+  border-radius: 50%;
+  box-shadow: var(--gift-card-shadow);
+  cursor: pointer;
+}
+.preview-bar ~ .sound-toggle { top: 66px; } /* แถบตัวอย่างอยู่บนสุดกลางจอ (สูง ~52px) */
+.sound-toggle:focus-visible, .sound-chip:focus-visible { outline: 3px solid var(--gift-focus); outline-offset: 2px; }
+.sound-icon .sound-wave { display: none; }
+.is-on > .sound-icon .sound-wave { display: inline; }
+.is-on > .sound-icon .sound-mute { display: none; }
+.sound-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 0 16px;
+  font: inherit; font-size: .9375rem; font-weight: 600;
+  color: var(--gift-text);
+  background: var(--gift-surface);
+  border: 1px solid var(--gift-muted);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.sound-chip.is-on { border-color: var(--gift-accent); box-shadow: inset 0 0 0 1px var(--gift-accent); }
+.gift-locked .sound-chip { margin-top: 14px; }

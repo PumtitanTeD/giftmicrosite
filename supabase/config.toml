@@ -1,0 +1,19 @@
+# Supabase CLI (D1 เขียน / D2: dev ติดตั้งผ่าน Supabase MCP — ค่าในไฟล์นี้ใช้กับ CLI ตาม docs/SHARING.md)
+# ค่าอื่นที่ไม่ได้เขียนใช้ค่าเริ่มต้นของ CLI
+
+project_id = "giftmicrosite"
+
+[api]
+# schema ที่ API เปิดให้เรียก — ตารางทั้งหมดอยู่ใน public (RLS เปิดทุกตาราง) / ฟังก์ชันภายในอยู่ใน schema app ซึ่งไม่เปิด
+schemas = ["public"]
+
+# ผู้รับไม่ได้ login: สิทธิ์ตัดสินจาก token ของลิงก์ใน body ไม่ใช่ JWT
+[functions.open-gift]
+verify_jwt = false
+
+[functions.send-reply]
+verify_jwt = false
+
+# pg_cron เรียกผ่าน pg_net (ไม่มี JWT) — สิทธิ์ตัดสินจากตั๋วใช้ครั้งเดียวที่ DB ออก
+[functions.cleanup-assets]
+verify_jwt = false

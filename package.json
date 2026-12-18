@@ -1,0 +1,23 @@
+{
+  "name": "giftmicrosite",
+  "version": "0.6.0",
+  "license": "MIT",
+  "private": true,
+  "description": "เว็บของขวัญส่วนตัว (Ntkkland #4) — HTML/CSS/JS ล้วน ไม่มี build step / ตัวแอปไม่มี dependency (devDependency สำหรับ e2e เท่านั้น)",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "dev:lan": "node scripts/dev-server.mjs --lan",
+    "test": "node --test",
+    "test:browser": "node scripts/dev-server.mjs --path tests/browser/",
+    "test:integration": "node --test --test-concurrency=1 tests/integration/*.int.js",
+    "test:e2e": "playwright test --project=quick",
+    "test:e2e:full": "playwright test --project=full"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1"
+  }
+}

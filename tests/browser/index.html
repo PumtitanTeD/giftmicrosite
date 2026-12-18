@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Browser test · GiftMicrosite</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="browser.css">
+</head>
+<body data-status="running">
+  <!-- เปิดผ่าน npm run test:browser (ต้องเป็น http เพราะใช้ ES modules)
+       1) storage contract กับ IndexedDB adapter จริง: ใช้ฐานข้อมูลชื่อ giftmicrosite-test-* แยกจากของจริง และลบทิ้งเมื่อจบแต่ละ case
+       2) พิกเซลของภาพใต้ assets/ (ขอบโปร่งใส ขนาด bbox) -->
+  <main>
+    <h1>Storage contract · IndexedDB + ภาพใน assets/</h1>
+    <p id="summary" role="status">กำลังรัน…</p>
+    <ol id="results"></ol>
+  </main>
+  <script type="module" src="run.js"></script>
+</body>
+</html>
